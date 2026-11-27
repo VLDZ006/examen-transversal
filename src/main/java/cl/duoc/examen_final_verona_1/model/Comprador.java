@@ -1,7 +1,7 @@
 package cl.duoc.examen_final_verona_1.model;
 
 public class Comprador {
-    private int rut;
+    private String rut;
     private String nombre;
     private String apellido;
     private boolean esSocio;
@@ -9,18 +9,32 @@ public class Comprador {
     public Comprador() {
     }
 
-    public Comprador(int rut, String nombre, String apellido, boolean esSocio) {
-        this.rut = rut;
-        this.nombre = nombre;
-        this.apellido = apellido;
-        this.esSocio = esSocio;
+    public Comprador(String rut, String nombre, String apellido, boolean esSocio) {
+        setRut(rut);
+        setNombre(nombre);
+        setApellido(apellido);
+        setEsSocio(esSocio);
     }
 
-    public int getRut() {
+    public String getRut() {
         return rut;
     }
 
-    public void setRut(int rut) {
+    public void setRut(String rut) {
+        if (rut == null || rut.isBlank() || rut.length() != 10) {
+            throw new IllegalArgumentException("RUT inválido");
+        }
+        for (int i = 0; i < 8; i++) {
+            if (!Character.isDigit(rut.charAt(i))) {
+                throw new IllegalArgumentException("El RUT debe tener 8 números");
+            }
+        }
+        if (rut.charAt(8) != '-') {
+            throw new IllegalArgumentException("Falta el guion del RUT");
+        }
+        if (!Character.isDigit(rut.charAt(9)) && rut.charAt(9) != 'K' && rut.charAt(9) != 'k') {
+            throw new IllegalArgumentException("Dígito verificador inválido");
+        }
         this.rut = rut;
     }
 
@@ -29,6 +43,9 @@ public class Comprador {
     }
 
     public void setNombre(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("el nombre no debe estar vacio");
+        }
         this.nombre = nombre;
     }
 
@@ -37,6 +54,9 @@ public class Comprador {
     }
 
     public void setApellido(String apellido) {
+        if (apellido == null || apellido.isBlank()) {
+            throw new IllegalArgumentException("el apellido no debe estar vacio");
+        }
         this.apellido = apellido;
     }
 
@@ -45,7 +65,13 @@ public class Comprador {
     }
 
     public void setEsSocio(boolean esSocio) {
-        this.esSocio = esSocio;
+        if(esSocio == true){
+            this.esSocio = true;
+            System.out.println("El comprador es socio");
+        } else {
+            this.esSocio = false;
+            System.out.println("El comprador no es socio");
+        }
     }
 
     @Override

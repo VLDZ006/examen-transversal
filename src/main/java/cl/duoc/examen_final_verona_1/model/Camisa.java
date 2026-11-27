@@ -1,6 +1,6 @@
 package cl.duoc.examen_final_verona_1.model;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public class Camisa extends Prenda{
     private String tipoCuello;
@@ -9,10 +9,10 @@ public class Camisa extends Prenda{
     public Camisa() {
     }
 
-    public Camisa(String codigo, String nombre, double precio, String color, String marca, Date fechaIngreso, String estado, String tipoCuello, String tipoBoton) {
+    public Camisa(String codigo, String nombre, double precio, String color, String marca, LocalDate fechaIngreso, String estado, String tipoCuello, String tipoBoton) {
         super(codigo, nombre, precio, color, marca, fechaIngreso, estado);
-        this.tipoCuello = tipoCuello;
-        this.tipoBoton = tipoBoton;
+        setTipoCuello(tipoCuello);
+        setTipoBoton(tipoBoton);
     }
 
     public String getTipoCuello() {
@@ -20,6 +20,9 @@ public class Camisa extends Prenda{
     }
 
     public void setTipoCuello(String tipoCuello) {
+        if (tipoCuello == null || (!tipoCuello.equals("Redondo") && !tipoCuello.equals("En V"))) {
+                throw new IllegalArgumentException("Tipo de cuello no válido");
+            }
         this.tipoCuello = tipoCuello;
     }
 
@@ -28,6 +31,9 @@ public class Camisa extends Prenda{
     }
 
     public void setTipoBoton(String tipoBoton) {
+        if (tipoBoton == null || (!tipoBoton.equals("Chico") && !tipoBoton.equals("Grande"))) {
+            throw new IllegalArgumentException("Tipo de botón no válido");
+        }
         this.tipoBoton = tipoBoton;
     }
 

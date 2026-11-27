@@ -1,6 +1,6 @@
 package cl.duoc.examen_final_verona_1.model;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public class Polera extends Prenda{
     private String tipoManga;
@@ -9,10 +9,10 @@ public class Polera extends Prenda{
     public Polera() {
     }
 
-    public Polera(String codigo, String nombre, double precio, String color, String marca, Date fechaIngreso, String estado, String tipoManga, String material) {
+    public Polera(String codigo, String nombre, double precio, String color, String marca, LocalDate fechaIngreso, String estado, String tipoManga, String material) {
         super(codigo, nombre, precio, color, marca, fechaIngreso, estado);
-        this.tipoManga = tipoManga;
-        this.material = material;
+        setTipoManga(tipoManga);
+        setMaterial(material);
     }
 
     public String getTipoManga() {
@@ -20,6 +20,9 @@ public class Polera extends Prenda{
     }
 
     public void setTipoManga(String tipoManga) {
+        if (tipoManga == null || (!tipoManga.equals("Larga") && !tipoManga.equals("Corta"))) {
+            throw new IllegalArgumentException("Tipo de manga no válido");
+        }
         this.tipoManga = tipoManga;
     }
 
@@ -28,7 +31,9 @@ public class Polera extends Prenda{
     }
 
     public void setMaterial(String material) {
-        this.material = material;
+        if (material == null || (!material.equals("Algodón") && !material.equals("Poliéster"))) {
+            throw new IllegalArgumentException("Tipo de material no válido");
+        }
     }
 
     @Override

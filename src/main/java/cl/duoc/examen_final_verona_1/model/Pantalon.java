@@ -1,5 +1,6 @@
 package cl.duoc.examen_final_verona_1.model;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public class Pantalon extends Prenda {
@@ -9,10 +10,10 @@ public class Pantalon extends Prenda {
     public Pantalon() {
     }
 
-    public Pantalon(String codigo, String nombre, double precio, String color, String marca, Date fechaIngreso, String estado, String tipoCorte, String tipoTela) {
+    public Pantalon(String codigo, String nombre, double precio, String color, String marca, LocalDate fechaIngreso, String estado, String tipoCorte, String tipoTela) {
         super(codigo, nombre, precio, color, marca, fechaIngreso, estado);
-        this.tipoCorte = tipoCorte;
-        this.tipoTela = tipoTela;
+        setTipoCorte(tipoCorte);
+        setTipoTela(tipoTela);
     }
 
     public String getTipoCorte() {
@@ -20,6 +21,9 @@ public class Pantalon extends Prenda {
     }
 
     public void setTipoCorte(String tipoCorte) {
+        if (tipoCorte == null || (!tipoCorte.equals("Recto") && !tipoCorte.equals("Ancho"))) {
+            throw new IllegalArgumentException("Tipo de corte no válido");
+        }
         this.tipoCorte = tipoCorte;
     }
 
@@ -28,6 +32,9 @@ public class Pantalon extends Prenda {
     }
 
     public void setTipoTela(String tipoTela) {
+        if (tipoTela == null || (!tipoTela.equals("Algodón") && !tipoTela.equals("Mezclilla"))) {
+            throw new IllegalArgumentException("Tipo de tela no válido");
+        }
         this.tipoTela = tipoTela;
     }
 
