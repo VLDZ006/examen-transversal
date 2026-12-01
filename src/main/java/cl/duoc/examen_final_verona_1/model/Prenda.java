@@ -6,18 +6,21 @@ public abstract class Prenda {
     protected String codigo;
     protected String nombre;
     protected double precio;
+    protected String talla;
     protected String color;
     protected String marca;
     protected LocalDate fechaIngreso;
     protected String estado;
+    protected Comprador comprador;
 
     public Prenda() {
     }
 
-    public Prenda(String codigo, String nombre, double precio, String color, String marca, LocalDate fechaIngreso, String estado) {
+    public Prenda(String codigo, String nombre, double precio,String talla, String color, String marca, LocalDate fechaIngreso, String estado) {
         setCodigo(codigo);
         setNombre(nombre);
         setPrecio(precio);
+        setTalla(talla);
         setColor(color);
         setMarca(marca);
         setFechaIngreso(fechaIngreso);
@@ -44,6 +47,7 @@ public abstract class Prenda {
         }
     }
 
+
     public String getNombre() {
         return nombre;
     }
@@ -65,6 +69,17 @@ public abstract class Prenda {
         }else{
             throw new IllegalArgumentException("el precio debe ser arriba de 0 sin estar vacio");
         }
+    }
+
+    public String getTalla() {
+        return talla;
+    }
+
+    public void setTalla(String talla) {
+        if(talla == null || !(talla.equals("S") || talla.equals("M") || talla.equals("L"))){
+            throw new IllegalArgumentException("La talla debe ser S, M o L");
+        }
+        this.talla = talla;
     }
 
     public String getColor() {
@@ -117,6 +132,29 @@ public abstract class Prenda {
         }
     }
 
+    public Comprador getComprador() {
+        return comprador;
+    }
+
+    public void setComprador(Comprador comprador) {
+        this.comprador = comprador;
+    }
+
+    public void avanzarEstado(){
+        if(estado.equals("Disponible")){
+            estado = "Reservada";
+        } else if (estado.equals("Reservada")) {
+            estado = "Vendida";
+        }else {
+            throw new IllegalArgumentException("La prenda ya esta vendida");
+        }
+    }
+
+    protected void validarEdicion(){
+        if ("Vendida".equals(estado)) {
+            throw new IllegalArgumentException("No se puede modificar una prenda vendida");
+        }
+    }
 
 
     @Override
@@ -125,6 +163,7 @@ public abstract class Prenda {
                 "codigo='" + codigo + '\'' +
                 ", nombre='" + nombre + '\'' +
                 ", precio=" + precio +
+                ", talla='" + talla + '\'' +
                 ", color='" + color + '\'' +
                 ", marca='" + marca + '\'' +
                 ", fechaIngreso=" + fechaIngreso +

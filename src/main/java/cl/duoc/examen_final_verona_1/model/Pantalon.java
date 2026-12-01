@@ -3,15 +3,19 @@ package cl.duoc.examen_final_verona_1.model;
 import java.time.LocalDate;
 import java.util.Date;
 
-public class Pantalon extends Prenda {
+public class Pantalon extends Prenda implements Descuento{
     private String tipoCorte;
     private String tipoTela;
 
     public Pantalon() {
+        super();
+        this.precio = 25000;
     }
 
-    public Pantalon(String codigo, String nombre, double precio, String color, String marca, LocalDate fechaIngreso, String estado, String tipoCorte, String tipoTela) {
-        super(codigo, nombre, precio, color, marca, fechaIngreso, estado);
+    public Pantalon(String codigo, String nombre, String talla,
+                    String color, String marca, LocalDate fechaIngreso,
+                    String tipoCorte, String tipoTela) {
+        super(codigo, nombre, 25000, talla, color, marca, fechaIngreso, "Disponible");
         setTipoCorte(tipoCorte);
         setTipoTela(tipoTela);
     }
@@ -48,9 +52,13 @@ public class Pantalon extends Prenda {
 
     @Override
     public double calcularPrecioFinal() {
-        return 0;
+        return getPrecio() - calcularDescuento();
     }
 
+    @Override
+    public double calcularDescuento() {
+        return getPrecio() * 0.05;
+    }
 }
 
 

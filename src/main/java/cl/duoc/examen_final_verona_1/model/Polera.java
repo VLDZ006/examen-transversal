@@ -2,15 +2,19 @@ package cl.duoc.examen_final_verona_1.model;
 
 import java.time.LocalDate;
 
-public class Polera extends Prenda{
+public class Polera extends Prenda implements Descuento{
     private String tipoManga;
     private String material;
 
     public Polera() {
+        super();
+        this.precio = 22000;
     }
 
-    public Polera(String codigo, String nombre, double precio, String color, String marca, LocalDate fechaIngreso, String estado, String tipoManga, String material) {
-        super(codigo, nombre, precio, color, marca, fechaIngreso, estado);
+    public Polera(String codigo, String nombre, String talla,
+                  String color, String marca, LocalDate fechaIngreso,
+                  String tipoManga, String material) {
+        super(codigo, nombre, 22000,talla, color, marca, fechaIngreso, "Disponible");
         setTipoManga(tipoManga);
         setMaterial(material);
     }
@@ -46,6 +50,11 @@ public class Polera extends Prenda{
 
     @Override
     public double calcularPrecioFinal() {
-        return 0;
+        return getPrecio() - calcularDescuento();
+    }
+
+    @Override
+    public double calcularDescuento() {
+        return getPrecio()*0;
     }
 }

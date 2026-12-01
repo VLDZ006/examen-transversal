@@ -1,15 +1,22 @@
 package cl.duoc.examen_final_verona_1.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Comprador {
     private String rut;
     private String nombre;
     private String apellido;
     private boolean esSocio;
 
-    public Comprador() {
+    private List<Prenda> prendas;
+
+    public Comprador(){
+        prendas = new ArrayList<>();
     }
 
     public Comprador(String rut, String nombre, String apellido, boolean esSocio) {
+        this();
         setRut(rut);
         setNombre(nombre);
         setApellido(apellido);
@@ -74,9 +81,26 @@ public class Comprador {
         }
     }
 
+    public List<Prenda> getPrendas() {
+        return new ArrayList<>(prendas);
+    }
+
+    public void agregarPrenda(Prenda prenda){
+        if(prenda == null){
+            throw new IllegalArgumentException("La prenda no puede ser nula");
+        }
+        if(prenda.getComprador() != null && prenda.getComprador() != this){
+            throw new IllegalArgumentException("La prenda ya pertenece a otro comprador");
+        }
+        if(!prendas.contains(prenda)){
+            prendas.add(prenda);
+            prenda.setComprador(this);
+        }
+    }
+
     @Override
     public String toString() {
-        return super.toString() + "Comprador{" +
+        return "Comprador{" +
                 "rut=" + rut +
                 ", nombre='" + nombre + '\'' +
                 ", apellido='" + apellido + '\'' +
