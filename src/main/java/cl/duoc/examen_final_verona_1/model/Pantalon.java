@@ -14,7 +14,7 @@ public class Pantalon extends Prenda implements Descuento{
     public Pantalon(String codigo, String nombre, double precio, String talla,
                     String color, String marca, LocalDate fechaIngreso,
                     String tipoCorte, String tipoTela) {
-        super(codigo, nombre, precio, talla, color, marca, fechaIngreso, "Disponible");
+        super(codigo, nombre, precio, talla, color, marca, fechaIngreso);
         setTipoCorte(tipoCorte);
         setTipoTela(tipoTela);
     }
@@ -24,6 +24,7 @@ public class Pantalon extends Prenda implements Descuento{
     }
 
     public void setTipoCorte(String tipoCorte) {
+        validarEdicion();
         if (tipoCorte == null || (!tipoCorte.equals("Recto") && !tipoCorte.equals("Ancho"))) {
             throw new IllegalArgumentException("Tipo de corte no válido");
         }
@@ -35,6 +36,7 @@ public class Pantalon extends Prenda implements Descuento{
     }
 
     public void setTipoTela(String tipoTela) {
+        validarEdicion();
         if (tipoTela == null || (!tipoTela.equals("Algodón") && !tipoTela.equals("Mezclilla"))) {
             throw new IllegalArgumentException("Tipo de tela no válido");
         }

@@ -13,7 +13,7 @@ public class Camisa extends Prenda implements Descuento{
     public Camisa(String codigo, String nombre, double precio, String talla,
                   String color, String marca, LocalDate fechaIngreso,
                   String tipoCuello, String tipoBoton) {
-        super(codigo, nombre, precio, talla, color, marca, fechaIngreso, "disponible");
+        super(codigo, nombre, precio, talla, color, marca, fechaIngreso);
         setTipoCuello(tipoCuello);
         setTipoBoton(tipoBoton);
     }
@@ -23,6 +23,7 @@ public class Camisa extends Prenda implements Descuento{
     }
 
     public void setTipoCuello(String tipoCuello) {
+        validarEdicion();
         if (tipoCuello == null || (!tipoCuello.equals("Redondo") && !tipoCuello.equals("En V"))) {
                 throw new IllegalArgumentException("Tipo de cuello no válido");
             }
@@ -34,6 +35,7 @@ public class Camisa extends Prenda implements Descuento{
     }
 
     public void setTipoBoton(String tipoBoton) {
+        validarEdicion();
         if (tipoBoton == null || (!tipoBoton.equals("Chico") && !tipoBoton.equals("Grande"))) {
             throw new IllegalArgumentException("Tipo de botón no válido");
         }

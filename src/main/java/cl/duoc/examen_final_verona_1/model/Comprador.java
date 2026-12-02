@@ -28,6 +28,10 @@ public class Comprador {
     }
 
     public void setRut(String rut) {
+        if(this.rut != null){
+            throw new IllegalArgumentException("El rut no se puede modificar una vez registrado");
+        }
+
         if (rut == null || rut.isBlank() || rut.length() != 10) {
             throw new IllegalArgumentException("RUT inválido");
         }
@@ -72,13 +76,7 @@ public class Comprador {
     }
 
     public void setEsSocio(boolean esSocio) {
-        if(esSocio == true){
-            this.esSocio = true;
-            System.out.println("El comprador es socio");
-        } else {
-            this.esSocio = false;
-            System.out.println("El comprador no es socio");
-        }
+            this.esSocio = esSocio;
     }
 
     public List<Prenda> getPrendas() {
@@ -89,6 +87,9 @@ public class Comprador {
         if(prenda == null){
             throw new IllegalArgumentException("La prenda no puede ser nula");
         }
+        if(!"Disponible".equals(prenda.getEstado()) && prenda.getComprador() == null){
+            throw new IllegalArgumentException("Solo se pueden agregar prendas en Disponibles");
+        }
         if(prenda.getComprador() != null && prenda.getComprador() != this){
             throw new IllegalArgumentException("La prenda ya pertenece a otro comprador");
         }
@@ -96,6 +97,14 @@ public class Comprador {
             prendas.add(prenda);
             prenda.setComprador(this);
         }
+    }
+
+    public double calcularTotalPrendas(){
+        double total = 0;
+        for (Prenda prenda : prendas){
+            total += prenda.calcularPrecioFinal();
+        }
+        return total;
     }
 
     @Override

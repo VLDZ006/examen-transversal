@@ -13,7 +13,7 @@ public class Polera extends Prenda implements Descuento{
     public Polera(String codigo, String nombre,double precio, String talla,
                   String color, String marca, LocalDate fechaIngreso,
                   String tipoManga, String material) {
-        super(codigo, nombre, precio,talla, color, marca, fechaIngreso, "Disponible");
+        super(codigo, nombre, precio,talla, color, marca, fechaIngreso);
         setTipoManga(tipoManga);
         setMaterial(material);
     }
@@ -23,6 +23,7 @@ public class Polera extends Prenda implements Descuento{
     }
 
     public void setTipoManga(String tipoManga) {
+        validarEdicion();
         if (tipoManga == null || (!tipoManga.equals("Larga") && !tipoManga.equals("Corta"))) {
             throw new IllegalArgumentException("Tipo de manga no válido");
         }
@@ -34,6 +35,7 @@ public class Polera extends Prenda implements Descuento{
     }
 
     public void setMaterial(String material) {
+        validarEdicion();
         if (material == null || (!material.equals("Algodón") && !material.equals("Poliéster"))) {
             throw new IllegalArgumentException("Tipo de material no válido");
         }
