@@ -45,6 +45,10 @@ public abstract class Prenda {
                 }
             }
         }
+        if(!numerosValidos){
+            throw new IllegalArgumentException("Código invalido");
+        }
+        this.codigo = codigo;
     }
 
 

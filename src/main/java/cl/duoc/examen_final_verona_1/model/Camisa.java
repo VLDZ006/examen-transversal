@@ -8,13 +8,12 @@ public class Camisa extends Prenda implements Descuento{
 
     public Camisa() {
         super();
-        this.precio = 20000;
     }
 
-    public Camisa(String codigo, String nombre, String talla,
+    public Camisa(String codigo, String nombre, double precio, String talla,
                   String color, String marca, LocalDate fechaIngreso,
                   String tipoCuello, String tipoBoton) {
-        super(codigo, nombre, 20000, talla, color, marca, fechaIngreso, "disponible");
+        super(codigo, nombre, precio, talla, color, marca, fechaIngreso, "disponible");
         setTipoCuello(tipoCuello);
         setTipoBoton(tipoBoton);
     }

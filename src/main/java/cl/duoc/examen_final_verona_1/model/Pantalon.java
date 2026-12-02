@@ -9,13 +9,12 @@ public class Pantalon extends Prenda implements Descuento{
 
     public Pantalon() {
         super();
-        this.precio = 25000;
     }
 
-    public Pantalon(String codigo, String nombre, String talla,
+    public Pantalon(String codigo, String nombre, double precio, String talla,
                     String color, String marca, LocalDate fechaIngreso,
                     String tipoCorte, String tipoTela) {
-        super(codigo, nombre, 25000, talla, color, marca, fechaIngreso, "Disponible");
+        super(codigo, nombre, precio, talla, color, marca, fechaIngreso, "Disponible");
         setTipoCorte(tipoCorte);
         setTipoTela(tipoTela);
     }
