@@ -4,27 +4,29 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="636.0" prefWidth="577.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="542.0" prefWidth="602.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.examen_final_verona_1.Controller.PrendaController">
    <children>
       <Label layoutX="132.0" prefHeight="50.0" prefWidth="326.0" text="Registro De Comprador Y Prendas">
          <font>
             <Font name="Arial Black" size="17.0" />
          </font>
       </Label>
-      <TableView layoutX="4.0" layoutY="359.0" prefHeight="255.0" prefWidth="570.0">
+      <TableView fx:id="tablevRegistro" layoutX="10.0" layoutY="195.0" prefHeight="255.0" prefWidth="570.0">
         <columns>
-          <TableColumn fx:id="tablecCodigoPrenda" prefWidth="75.0" text="Codigo" />
-          <TableColumn fx:id="tablecNombrePrenda" prefWidth="85.0" text="Tipo" />
-            <TableColumn fx:id="tablecTallaPrenda" prefWidth="74.0" text="Nombre" />
-            <TableColumn fx:id="tablecColorPrenda" prefWidth="83.0" text="Comprador" />
-            <TableColumn fx:id="tablecEstadoPrenda" prefWidth="87.0" text="Estado" />
-            <TableColumn fx:id="tablecPrecioPrenda" prefWidth="78.0" text=" Precio Final" />
+          <TableColumn fx:id="tablecCodigo" prefWidth="75.0" text="Codigo" />
+          <TableColumn fx:id="tablecTipo" prefWidth="85.0" text="Tipo" />
+            <TableColumn fx:id="tablecNombre" prefWidth="98.0" text="Nombre" />
+            <TableColumn fx:id="tablecComprador" prefWidth="102.0" text="Comprador" />
+            <TableColumn fx:id="tablecEstado" prefWidth="98.0" text="Estado" />
+            <TableColumn fx:id="tablecPrecioFinal" prefWidth="111.0" text=" Precio Final" />
         </columns>
       </TableView>
-      <Button fx:id="buttonAgregarPrenda" layoutX="24.0" layoutY="318.0" mnemonicParsing="false" text="Agregar" />
-      <Button fx:id="buttonModificar" layoutX="200.0" layoutY="318.0" mnemonicParsing="false" text="Modificar" />
-      <Button fx:id="buttonComprar" layoutX="110.0" layoutY="318.0" mnemonicParsing="false" text="Comprar" />
+      <Button fx:id="buttonAgregarPrenda" layoutX="59.0" layoutY="127.0" mnemonicParsing="false" text="Agregar" />
+      <Button fx:id="buttonModificar" layoutX="335.0" layoutY="127.0" mnemonicParsing="false" text="Modificar" />
+      <Button fx:id="buttonComprar" layoutX="199.0" layoutY="127.0" mnemonicParsing="false" text="Comprar" />
       <Label layoutX="24.0" layoutY="85.0" text="Buscar" />
-      <TextField layoutX="77.0" layoutY="81.0" prefHeight="25.0" prefWidth="176.0" promptText="buscar por codigo de prenda" />
+      <TextField fx:id="textfieldBuscar" layoutX="77.0" layoutY="81.0" prefHeight="25.0" prefWidth="192.0" promptText="buscar por codigo o comprador" />
+      <Button fx:id="buttonEliminar" layoutX="477.0" layoutY="127.0" mnemonicParsing="false" text="Eliminar" />
+      <Label fx:id="lblMensaje" layoutX="41.0" layoutY="511.0" text="-" />
    </children>
 </Pane>

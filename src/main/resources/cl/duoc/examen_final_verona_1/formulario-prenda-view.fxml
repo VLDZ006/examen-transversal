@@ -4,16 +4,16 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="646.0" prefWidth="748.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+<AnchorPane prefHeight="646.0" prefWidth="748.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.examen_final_verona_1.Controller.CompradorController">
    <children>
-      <CheckBox layoutX="443.0" layoutY="83.0" mnemonicParsing="false" text="Esta Registrado" />
-      <TextField layoutX="94.0" layoutY="41.0" />
-      <TextField layoutX="94.0" layoutY="79.0" />
-      <TextField layoutX="94.0" layoutY="120.0" />
+      <CheckBox fx:id="checkboxEstaRegistrado" layoutX="443.0" layoutY="83.0" mnemonicParsing="false" text="Esta Registrado" />
+      <TextField fx:id="txtRUT" layoutX="94.0" layoutY="41.0" />
+      <TextField fx:id="txtNombreComprador" layoutX="94.0" layoutY="79.0" />
+      <TextField fx:id="txtApellido" layoutX="94.0" layoutY="120.0" />
       <Label layoutX="34.0" layoutY="45.0" text="RUT" />
       <Label layoutX="34.0" layoutY="83.0" text="Nombre" />
       <Label layoutX="34.0" layoutY="124.0" text="Apellido" />
-      <CheckBox layoutX="443.0" layoutY="45.0" mnemonicParsing="false" text="Es Socio" />
+      <CheckBox fx:id="checkboxEsSocio" layoutX="443.0" layoutY="45.0" mnemonicParsing="false" text="Es Socio" />
       <Label layoutX="11.0" layoutY="162.0" text="Datos De La Prenda ">
          <font>
             <Font name="Arial Black" size="12.0" />
@@ -24,38 +24,40 @@
             <Font name="Arial Black" size="12.0" />
          </font>
       </Label>
-      <ComboBox layoutX="102.0" layoutY="215.0" prefWidth="150.0" />
+      <ComboBox fx:id="comboboxPrenda" layoutX="102.0" layoutY="215.0" prefWidth="150.0" />
       <Label layoutX="15.0" layoutY="219.0" text="Tipo De Prenda" />
-      <TextField layoutX="102.0" layoutY="271.0" />
-      <TextField layoutX="102.0" layoutY="322.0" />
-      <TextField layoutX="102.0" layoutY="369.0" />
+      <TextField fx:id="txtCodigo" layoutX="102.0" layoutY="271.0" />
+      <TextField fx:id="txtNombrePrenda" layoutX="102.0" layoutY="322.0" />
+      <TextField fx:id="txtPrecio" layoutX="102.0" layoutY="369.0" />
       <Label layoutX="37.0" layoutY="275.0" text="Codigo" />
       <Label layoutX="34.0" layoutY="326.0" text="Nombre" />
       <Label layoutX="40.0" layoutY="373.0" text="Precio" />
-      <ComboBox layoutX="440.0" layoutY="215.0" prefWidth="150.0" />
+      <ComboBox fx:id="comboboxTalla" layoutX="440.0" layoutY="215.0" prefWidth="150.0" />
       <Label layoutX="387.0" layoutY="219.0" text="Talla" />
-      <TextField layoutX="440.0" layoutY="271.0" />
-      <TextField layoutX="440.0" layoutY="322.0" />
+      <TextField fx:id="txtColor" layoutX="440.0" layoutY="271.0" />
+      <TextField fx:id="txtMarca" layoutX="440.0" layoutY="322.0" />
       <Label layoutX="385.0" layoutY="275.0" text="Color" />
       <Label layoutX="383.0" layoutY="326.0" text="Marca" />
-      <DatePicker layoutX="440.0" layoutY="369.0" prefHeight="25.0" prefWidth="150.0" />
+      <DatePicker fx:id="dateFecha" layoutX="440.0" layoutY="369.0" prefHeight="25.0" prefWidth="150.0" />
       <Label layoutX="335.0" layoutY="373.0" text="Fecha De Ingreso" />
       <Label layoutX="145.0" layoutY="424.0" text="Polera" />
       <Label layoutX="610.0" layoutY="424.0" text="Camisa" />
       <Label layoutX="350.0" layoutY="424.0" text="Pantalon" />
-      <ComboBox layoutX="94.0" layoutY="449.0" prefHeight="25.0" prefWidth="126.0" />
+      <ComboBox fx:id="comboboxTipoManga" layoutX="94.0" layoutY="449.0" prefHeight="25.0" prefWidth="126.0" />
       <Label layoutX="13.0" layoutY="453.0" text="Tipo Manga" />
-      <ComboBox layoutX="94.0" layoutY="507.0" prefHeight="25.0" prefWidth="126.0" />
+      <ComboBox fx:id="comboboxTipoMaterial" layoutX="94.0" layoutY="507.0" prefHeight="25.0" prefWidth="126.0" />
       <Label layoutX="10.0" layoutY="511.0" text="Tipo Material" />
       <Label layoutX="250.0" layoutY="453.0" text="Tipo De Corte" />
       <Label layoutX="254.0" layoutY="511.0" text="Tipo De Tela" />
-      <ComboBox layoutX="339.0" layoutY="449.0" prefHeight="25.0" prefWidth="116.0" />
-      <ComboBox layoutX="339.0" layoutY="507.0" prefHeight="25.0" prefWidth="116.0" />
-      <ComboBox layoutX="573.0" layoutY="449.0" prefWidth="150.0" />
-      <ComboBox layoutX="573.0" layoutY="507.0" prefWidth="150.0" />
+      <ComboBox fx:id="comboboxTipoCorte" layoutX="339.0" layoutY="449.0" prefHeight="25.0" prefWidth="116.0" />
+      <ComboBox fx:id="comboboxTipoTela" layoutX="339.0" layoutY="507.0" prefHeight="25.0" prefWidth="116.0" />
+      <ComboBox fx:id="comboboxTipoCuello" layoutX="573.0" layoutY="449.0" prefWidth="150.0" />
+      <ComboBox fx:id="comboboxTipoBoton" layoutX="573.0" layoutY="507.0" prefWidth="150.0" />
       <Label layoutX="475.0" layoutY="453.0" text="Tipo De Cuello" />
       <Label layoutX="476.0" layoutY="511.0" text="Tipo De Boton" />
       <Button layoutX="266.0" layoutY="607.0" mnemonicParsing="false" text="Registrar" />
       <Button layoutX="366.0" layoutY="607.0" mnemonicParsing="false" text="Cancelar" />
+      <ComboBox fx:id="comboboxRegistrado" layoutX="564.0" layoutY="79.0" prefWidth="150.0" />
+      <Label fx:id="lblMensaje" layoutX="31.0" layoutY="611.0" text="-" />
    </children>
 </AnchorPane>
