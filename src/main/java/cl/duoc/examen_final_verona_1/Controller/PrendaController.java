@@ -4,39 +4,60 @@ import cl.duoc.examen_final_verona_1.model.Comprador;
 import cl.duoc.examen_final_verona_1.model.Pantalon;
 import cl.duoc.examen_final_verona_1.model.Polera;
 import cl.duoc.examen_final_verona_1.model.Prenda;
-import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.Optional;
 
 public class PrendaController {
 
-
+    @FXML
     public TableView<Prenda>tablevRegistro;
+    @FXML
     public TableColumn <Prenda, String>tablecCodigo;
+    @FXML
     public TableColumn <Prenda, String>tablecTipo;
+    @FXML
     public TableColumn <Prenda, String>tablecNombre;
+    @FXML
     public TableColumn <Prenda, String>tablecComprador;
+    @FXML
     public TableColumn <Prenda, String>tablecEstado;
+    @FXML
     public TableColumn <Prenda, String>tablecPrecioFinal;
+    @FXML
     public Button buttonAgregarPrenda;
+    @FXML
     public Button buttonModificar;
+    @FXML
     public Button buttonComprar;
+    @FXML
     public TextField textfieldBuscar;
+    @FXML
     public Button buttonEliminar;
+    @FXML
     public Label lblMensaje;
 
 
     public static final ObservableList<Prenda> prendas = FXCollections.observableArrayList();
-
     public static final ObservableList<Comprador> compradores = FXCollections.observableArrayList();
 
+    private FilteredList<Prenda> prendasFiltradas;
 
-
-    private void initialize() {
+    @FXML
+    public void initialize() {
         cargarTabla();
+        configurarBusquedaTiempoReal();
     }
 
     private void cargarTabla() {
@@ -51,40 +72,127 @@ public class PrendaController {
             } else if (p instanceof Pantalon) {
                 return new SimpleStringProperty("Pantalon");
             } else {
-                return new SimpleStringProperty("Camisa");
-            }
+                return new SimpleStringProperty("Camisa");}
         });
-
         tablecComprador.setCellValueFactory(celda -> {
             Comprador c = celda.getValue().getComprador();
             if (c == null) {
                 return new SimpleStringProperty("Sin Comprador");
             } else {
-                return new SimpleStringProperty(c.getNombre());
-            }
+                return new SimpleStringProperty(c.getNombre()+""+c.getApellido()+" ("+c.getRut()+") ");}
         });
-
         tablecPrecioFinal.setCellValueFactory(celda ->
-                new SimpleStringProperty(String.valueOf(celda.getValue().calcularPrecioFinal())));
+                new SimpleStringProperty(String.format("$%.0f",celda.getValue().calcularPrecioFinal())));
         tablevRegistro.setItems(prendas);
+
+        prendasFiltradas = new FilteredList<>(prendas, p -> true);
+        tablevRegistro.setItems(prendasFiltradas);
+    }
+
+    private void configurarBusquedaTiempoReal(){
+        if(textfieldBuscar != null){
+            textfieldBuscar.textProperty().addListener((observable, oldValue, newValue ) -> {
+                prendasFiltradas.setPredicate(prenda ->{
+                    if(newValue == null || newValue.isBlank()){
+                        return true;
+                    }
+                    String filtro = newValue.toLowerCase().trim();
+
+                    boolean coincideCodigo = prenda.getCodigo() != null && prenda.getCodigo().toLowerCase().contains(filtro);
+
+                    boolean coincideComprador = false;
+                    if(prenda.getComprador() != null) {
+                        Comprador c = prenda.getComprador();
+                        coincideComprador = (c.getRut() != null && c.getRut().toLowerCase().contains(filtro)) || (c.getNombre() != null && c.getNombre().toLowerCase().contains(filtro)) || (c.getApellido() != null && c.getApellido().toLowerCase().contains(filtro));
+                    }
+                    return coincideCodigo || coincideComprador;
+                });
+            });
+        }
+    }
+
+
+    @FXML
+    public void abrirFormularioAgregar(){
+        abrirModalFormulario(null);
+    }
+
+    @FXML
+    public void modificarPrenda() {
+
+        Prenda p = tablevRegistro.getSelectionModel().getSelectedItem();
+        if (p == null) {
+            lblMensaje.setText("Debe seleccionar una prenda para modificar");
+            return;
+        }
+
+        if ("Vendida".equals(p.getEstado())) {
+            lblMensaje.setText("No se puede modificar prenda vendida");
+            return;
+        }
+        abrirModalFormulario(p);
+    }
+
+    private void abrirModalFormulario(Prenda prendaEditar){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/examen_final_verona_1/formulario-prenda-view.fxml"));
+            Parent root = loader.load();
+
+            CompradorController controller = loader.getController();
+            if(prendaEditar != null){
+                controller.cargarPrendaParaEditar(prendaEditar);
+            }
+            Stage stage = new Stage();
+            stage.setTitle(prendaEditar == null ? "Registrar nueva prenda - Vérona" : "Editar prenda - Vérona");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setResizable(false);
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+
+            tablevRegistro.refresh();
+        } catch (IOException ex) {
+            lblMensaje.setText("Error al abrir el formulario: "+ ex.getMessage());
+            ex.printStackTrace();
+        }
+    }
+
+    public void comprarPrenda() {
+        try{
+            Prenda p = tablevRegistro.getSelectionModel().getSelectedItem();
+            if (p == null) {
+                lblMensaje.setText("Por favor seleccione un registro");
+                return;
+            }
+            p.avanzarEstado();
+            tablevRegistro.refresh();
+            lblMensaje.setText("Estado actualizado a "+p.getEstado());
+        }catch (Exception ex){
+            lblMensaje.setText(ex.getMessage());
+        }
     }
 
     public void eliminarPrenda() {
         try{
             Prenda p = tablevRegistro.getSelectionModel().getSelectedItem();
             if (p == null) {
-                lblMensaje.setText("Por favor seleccione el registro");
+                lblMensaje.setText("Por favor seleccione el registro que desea eliminar");
                 return;
             }
-            if (!"Disponible".equals(p.getEstado())) {
-                lblMensaje.setText("Solo se pueden eliminar prendas disponibles");
+            if ("Vendida".equals(p.getEstado())) {
+                lblMensaje.setText("No se pueden eliminar prendas en estado Vendida");
                 return;
             }
-            prendas.remove(p);
-            cargarTabla();
+            Alert confirmacion =new Alert(Alert.AlertType.CONFIRMATION);
+            confirmacion.setTitle("Confirmar eliminación");
+            confirmacion.setHeaderText("¿Eliminar prenda"+p.getCodigo()+"?");
+            confirmacion.setContentText("Esta accion eliminará la prenda "+p.getNombre());
 
-            lblMensaje.setText("Prenda Eliminada");
-
+            Optional<ButtonType> resultado = confirmacion.showAndWait();
+            if(resultado.isPresent() && resultado.get()==ButtonType.OK){
+                PrendaController.prendas.remove(p);
+                tablevRegistro.refresh();
+                lblMensaje.setText("Prenda Eliminada");
+            }
         }catch (Exception ex){
             lblMensaje.setText(ex.getMessage());
         }
@@ -117,44 +225,7 @@ public class PrendaController {
         }
     }
 
-    public void comprarPrenda() {
 
-        try{
-            Prenda p = tablevRegistro.getSelectionModel().getSelectedItem();
-
-            if (p == null) {
-                lblMensaje.setText("Por favor seleccione el registro");
-                return;
-            }
-            p.avanzarEstado();
-
-            cargarTabla();
-
-            lblMensaje.setText("Prenda comprada");
-        }catch (Exception ex){
-            lblMensaje.setText(ex.getMessage());
-        }
-    }
-
-    public void modificarPrenda() {
-        try{
-            Prenda p = tablevRegistro.getSelectionModel().getSelectedItem();
-
-            if (p == null) {
-                lblMensaje.setText("Debe seleccionar una prenda");
-                return;
-            }
-
-            if ("Vendida".equals(p.getEstado())) {
-                lblMensaje.setText("No se puede modificar prenda vendida");
-                return;
-            }
-            lblMensaje.setText("Seleccione modificar desde el formulario");
-        }catch (Exception ex){
-            lblMensaje.setText(ex.getMessage());
-
-        }
-    }
 
     public void mostrarMensaje(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
@@ -163,9 +234,6 @@ public class PrendaController {
 
         alerta.show();
     }
-
-
-
 }
 
 
