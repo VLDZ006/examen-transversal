@@ -4,6 +4,7 @@ module cl.duoc.examen_final_verona_1 {
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
+    requires java.sql;
 
     opens cl.duoc.examen_final_verona_1 to javafx.fxml;
     exports cl.duoc.examen_final_verona_1;
