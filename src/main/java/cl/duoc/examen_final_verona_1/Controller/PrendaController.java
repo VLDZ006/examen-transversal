@@ -79,11 +79,11 @@ public class PrendaController {
             if (c == null) {
                 return new SimpleStringProperty("Sin Comprador");
             } else {
-                return new SimpleStringProperty(c.getNombre()+""+c.getApellido()+" ("+c.getRut()+") ");}
+                return new SimpleStringProperty(c.getNombre()+ "" +c.getApellido()+" ("+c.getRut()+") ");}
         });
         tablecPrecioFinal.setCellValueFactory(celda ->
                 new SimpleStringProperty(String.format("$%.0f",celda.getValue().calcularPrecioFinal())));
-        tablevRegistro.setItems(prendas);
+
 
         prendasFiltradas = new FilteredList<>(prendas, p -> true);
         tablevRegistro.setItems(prendasFiltradas);
@@ -202,11 +202,13 @@ public class PrendaController {
     public void BuscarPrenda() {
         try{
             String codigo = textfieldBuscar.getText();
+            codigo = codigo.trim();
 
             boolean encontrada = false;
 
             for (Prenda p : prendas) {
-                if (p.getCodigo().equalsIgnoreCase(codigo) || (p.getComprador().getRut().equalsIgnoreCase(codigo)) ) {
+                if ((p.getCodigo() != null && p.getCodigo().equalsIgnoreCase(codigo)) || (p.getComprador() != null &&
+                        p.getComprador().getRut() != null && p.getComprador().getRut().equalsIgnoreCase(codigo))) {
                     tablevRegistro.getSelectionModel().select(p);
 
                     encontrada = true;
