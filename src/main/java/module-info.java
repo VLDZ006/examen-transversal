@@ -7,5 +7,6 @@ module cl.duoc.examen_final_verona_1 {
     requires java.sql;
 
     opens cl.duoc.examen_final_verona_1 to javafx.fxml;
+    opens cl.duoc.examen_final_verona_1.Controller to javafx.fxml;
     exports cl.duoc.examen_final_verona_1;
 }

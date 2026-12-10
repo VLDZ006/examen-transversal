@@ -55,8 +55,8 @@
       <ComboBox fx:id="comboboxTipoBoton" layoutX="573.0" layoutY="507.0" prefWidth="150.0" />
       <Label layoutX="475.0" layoutY="453.0" text="Tipo De Cuello" />
       <Label layoutX="476.0" layoutY="511.0" text="Tipo De Boton" />
-      <Button layoutX="266.0" layoutY="607.0" mnemonicParsing="false" text="Registrar" />
-      <Button layoutX="366.0" layoutY="607.0" mnemonicParsing="false" text="Cancelar" />
+      <Button layoutX="266.0" layoutY="607.0" mnemonicParsing="false" text="Registrar" onAction="#registrarPrenda"/>
+      <Button layoutX="366.0" layoutY="607.0" mnemonicParsing="false" text="Cancelar" onAction="#cancelar" />
       <ComboBox fx:id="comboboxRegistrado" layoutX="564.0" layoutY="79.0" prefWidth="150.0" />
       <Label fx:id="lblMensaje" layoutX="31.0" layoutY="611.0" text="-" />
    </children>
