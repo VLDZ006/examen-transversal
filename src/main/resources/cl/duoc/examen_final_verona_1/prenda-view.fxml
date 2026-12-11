@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
@@ -28,5 +29,10 @@
         <TextField fx:id="textfieldBuscar" layoutX="77.0" layoutY="81.0" onAction="#BuscarPrenda" prefHeight="30.0" prefWidth="231.0" promptText="buscar por codigo o comprador" />
         <Button fx:id="buttonEliminar" layoutX="477.0" layoutY="127.0" mnemonicParsing="false" onAction="#eliminarPrenda" styleClass="btn-eliminar" text="Eliminar" />
         <Label fx:id="lblMensaje" layoutX="41.0" layoutY="511.0" text="-" />
+      <ImageView fitHeight="99.0" fitWidth="119.0" layoutX="516.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@img/logo2.png" />
+         </image>
+      </ImageView>
     </children>
 </Pane>

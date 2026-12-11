@@ -115,7 +115,7 @@ public class PrendaController {
             compradores.setAll(new CompradorRepository().obtenerCompradores());
             prendas.setAll(new PrendaRepository().obtenerPrendas());
         } catch (Exception ex) {
-            lblMensaje.setText("Error al cargar los datos: "+ex.getMessage());
+            lblMensaje.setText("Error al cargar los datos: "+ ex.getMessage());
         }
         prendasFiltradas = new FilteredList<>(prendas, p -> true);
         tablevRegistro.setItems(prendasFiltradas);
@@ -225,7 +225,7 @@ public class PrendaController {
                 if(resp){
                     tablevRegistro.refresh();
                     actualizarEstadoBotones(p);
-                    lblMensaje.setText("Estado actualizado a "+p.getEstado());
+                    lblMensaje.setText("Estado actualizado a "+ p.getEstado());
                 }else{
                     lblMensaje.setText("no se puede actualizar estado en la BD (sigue en " + estadoAnterior + ")");
                     cargarTabla();
@@ -252,8 +252,8 @@ public class PrendaController {
             }
             Alert confirmacion =new Alert(Alert.AlertType.CONFIRMATION);
             confirmacion.setTitle("Confirmar eliminación");
-            confirmacion.setHeaderText("¿Eliminar prenda"+p.getCodigo()+"?");
-            confirmacion.setContentText("Esta accion eliminará la prenda "+p.getNombre());
+            confirmacion.setHeaderText("¿Eliminar prenda" + p.getCodigo()+"?");
+            confirmacion.setContentText("Esta accion eliminará la prenda " + p.getNombre());
 
             Optional<ButtonType> resultado = confirmacion.showAndWait();
             if(resultado.isPresent() && resultado.get()==ButtonType.OK){
@@ -268,7 +268,7 @@ public class PrendaController {
                         lblMensaje.setText("No se puede eliminar la prenda de la base de datos");
                     }
                 } catch (Exception ex) {
-                    lblMensaje.setText("Error al eliminar en bd: "+ex.getMessage());
+                    lblMensaje.setText("Error al eliminar en bd: " + ex.getMessage());
                 }
             }
         }catch (Exception ex){

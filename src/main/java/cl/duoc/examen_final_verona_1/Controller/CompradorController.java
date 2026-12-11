@@ -53,7 +53,7 @@ public class CompradorController {
 
     private void actualizarCamposPorTipo(String tipo){
         boolean esPolera = "Polera".equals(tipo);
-        boolean esPnatalon = "Pantalon".equals(tipo);
+        boolean esPantalon = "Pantalon".equals(tipo);
         boolean esCamisa = "Camisa".equals(tipo);
 
         comboboxTipoManga.setDisable(!esPolera);
@@ -62,9 +62,9 @@ public class CompradorController {
             comboboxTipoManga.setValue(null);
             comboboxTipoMaterial.setValue(null);
         }
-        comboboxTipoCorte.setDisable((!esPnatalon));
-        comboboxTipoTela.setDisable(!esPnatalon);
-        if(!esPnatalon){
+        comboboxTipoCorte.setDisable((!esPantalon));
+        comboboxTipoTela.setDisable(!esPantalon);
+        if(!esPantalon){
             comboboxTipoCorte.setValue(null);
             comboboxTipoTela.setValue(null);
         }
@@ -112,12 +112,12 @@ public class CompradorController {
             if(comboboxPrenda.getValue() == null ||
             comboboxTalla.getValue() == null ||
             dateFecha.getValue() == null){
-                lblMensaje.setText("Debe seleccionar tipo, talla y fecha");
+                lblMensaje.setText("Debe seleccionar tipo de prenda, talla y fecha");
                 return;
             }
             double precio = Double.parseDouble(txtPrecio.getText());
             if(precio <=0){
-                lblMensaje.setText("Elprecio debe ser mayor a cero");
+                lblMensaje.setText("El precio debe ser mayor a cero");
                 return;
             }
 
@@ -342,7 +342,7 @@ public class CompradorController {
 
         }
         comboboxPrenda.setDisable(true);
-        lblMensaje.setText("Modificando prenda: "+p.getCodigo());
+        lblMensaje.setText("Modificando prenda: " + p.getCodigo());
     }
 
     public void cancelar(){
