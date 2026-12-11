@@ -4,6 +4,8 @@ import cl.duoc.examen_final_verona_1.model.Comprador;
 import cl.duoc.examen_final_verona_1.model.Pantalon;
 import cl.duoc.examen_final_verona_1.model.Polera;
 import cl.duoc.examen_final_verona_1.model.Prenda;
+import cl.duoc.examen_final_verona_1.repository.CompradorRepository;
+import cl.duoc.examen_final_verona_1.repository.PrendaRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -49,8 +51,8 @@ public class PrendaController {
     public Label lblMensaje;
 
 
-    public static final ObservableList<Prenda> prendas = FXCollections.observableArrayList();
     public static final ObservableList<Comprador> compradores = FXCollections.observableArrayList();
+    public static final ObservableList<Prenda> prendas = FXCollections.observableArrayList();
 
     private FilteredList<Prenda> prendasFiltradas;
 
@@ -79,12 +81,16 @@ public class PrendaController {
             if (c == null) {
                 return new SimpleStringProperty("Sin Comprador");
             } else {
-                return new SimpleStringProperty(c.getNombre()+ "" +c.getApellido()+" ("+c.getRut()+") ");}
+                return new SimpleStringProperty(c.getNombre() + " " + c.getApellido() + " ("+c.getRut() + ")");}
         });
         tablecPrecioFinal.setCellValueFactory(celda ->
                 new SimpleStringProperty(String.format("$%.0f",celda.getValue().calcularPrecioFinal())));
-
-
+        try {
+            compradores.setAll(new CompradorRepository().obtenerCompradores());
+            prendas.setAll(new PrendaRepository().obtenerPrendas());
+        } catch (Exception ex) {
+            lblMensaje.setText("Error al cargar los datos: "+ex.getMessage());
+        }
         prendasFiltradas = new FilteredList<>(prendas, p -> true);
         tablevRegistro.setItems(prendasFiltradas);
     }
@@ -148,8 +154,9 @@ public class PrendaController {
             stage.setResizable(false);
             stage.setScene(new Scene(root));
             stage.showAndWait();
+            cargarTabla();
+            configurarBusquedaTiempoReal();
 
-            tablevRegistro.refresh();
         } catch (IOException ex) {
             lblMensaje.setText("Error al abrir el formulario: "+ ex.getMessage());
             ex.printStackTrace();
@@ -163,9 +170,20 @@ public class PrendaController {
                 lblMensaje.setText("Por favor seleccione un registro");
                 return;
             }
-            p.avanzarEstado();
-            tablevRegistro.refresh();
-            lblMensaje.setText("Estado actualizado a "+p.getEstado());
+            try {
+                String estadoAnterior = p.getEstado();
+                boolean resp = new PrendaRepository().modificarPrenda(p);
+                if(resp){
+                    tablevRegistro.refresh();
+                    lblMensaje.setText("Estado actualizado a "+p.getEstado());
+                }else{
+                    lblMensaje.setText("no se puede actualizar estado en la BD (sigue en " + estadoAnterior + ")");
+                    cargarTabla();
+                    configurarBusquedaTiempoReal();
+                }
+            } catch (Exception ex) {
+                lblMensaje.setText("Error al actualizar los estados en la BD: "+ex.getMessage());
+            }
         }catch (Exception ex){
             lblMensaje.setText(ex.getMessage());
         }
@@ -189,9 +207,18 @@ public class PrendaController {
 
             Optional<ButtonType> resultado = confirmacion.showAndWait();
             if(resultado.isPresent() && resultado.get()==ButtonType.OK){
-                PrendaController.prendas.remove(p);
-                tablevRegistro.refresh();
-                lblMensaje.setText("Prenda Eliminada");
+                try {
+                    boolean resp = new PrendaRepository().eliminarPrenda(p.getCodigo());
+                    if(resp){
+                        prendas.remove(p);
+                        tablevRegistro.refresh();
+                        lblMensaje.setText("Prenda Eliminada");
+                    }else {
+                        lblMensaje.setText("No se puede eliminar la prenda de la base de datos");
+                    }
+                } catch (Exception ex) {
+                    lblMensaje.setText("Error al eliminar en bd: "+ex.getMessage());
+                }
             }
         }catch (Exception ex){
             lblMensaje.setText(ex.getMessage());
@@ -233,7 +260,6 @@ public class PrendaController {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setTitle("Mensaje");
         alerta.setContentText(mensaje);
-
         alerta.show();
     }
 }

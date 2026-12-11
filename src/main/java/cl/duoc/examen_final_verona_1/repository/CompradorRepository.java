@@ -18,7 +18,6 @@ public class CompradorRepository {
         boolean resp = false;
 
         try {
-
             coneLocal = new Conexion().getCone();
             String sql = "INSERT INTO comprador VALUES (?,?,?,?)";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
@@ -34,7 +33,6 @@ public class CompradorRepository {
             }
         } catch (SQLException ex) {
             System.err.println(ex.getMessage());
-
         }finally {
             coneLocal.close();
         }
@@ -43,16 +41,14 @@ public class CompradorRepository {
 
     public boolean modificarComprador (Comprador c) throws SQLException{
         boolean resp = false;
-
         try {
-
             coneLocal = new Conexion().getCone();
-            String sql = "UPDATE comprador SET (nombre=?,apellido=?,es_socio=? WHERE rut=?)";
+            String sql = "UPDATE comprador SET nombre=?,apellido=?,es_socio=? WHERE rut=?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-            ps.setString(1, c.getRut());
-            ps.setString(2, c.getNombre());
-            ps.setString(3, c.getApellido());
-            ps.setBoolean(4, c.isEsSocio());
+            ps.setString(1, c.getNombre());
+            ps.setString(2, c.getApellido());
+            ps.setBoolean(3, c.isEsSocio());
+            ps.setString(4, c.getRut());
 
             int i = ps.executeUpdate();
 
@@ -61,33 +57,27 @@ public class CompradorRepository {
             }
         } catch (SQLException ex) {
             System.err.println(ex.getMessage());
-
         }finally {
             coneLocal.close();
         }
         return resp;
-
     }
 
 
     public boolean eliminarComprador (String rut) throws SQLException{
         boolean resp = false;
-
         try {
-
             coneLocal = new Conexion().getCone();
             String sql = "DELETE FROM comprador WHERE rut=?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setString(1, rut);
 
             int i = ps.executeUpdate();
-
             if (i == 1) {
                 resp = true;
             }
         } catch (SQLException ex) {
             System.err.println(ex.getMessage());
-
         }finally {
             coneLocal.close();
         }

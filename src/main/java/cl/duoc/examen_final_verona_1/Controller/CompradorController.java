@@ -1,6 +1,8 @@
 package cl.duoc.examen_final_verona_1.Controller;
 
 import cl.duoc.examen_final_verona_1.model.*;
+import cl.duoc.examen_final_verona_1.repository.CompradorRepository;
+import cl.duoc.examen_final_verona_1.repository.PrendaRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -196,13 +198,28 @@ public class CompradorController {
                     camisa.setTipoBoton(comboboxTipoBoton.getValue());
                 }
 
+                boolean respComprador = true;
                 if(esCompradorNuevo){
-                    PrendaController.compradores.add(comprador);
+                    respComprador = new CompradorRepository().agregarComprador(comprador);
+                    
                 }
-                if(prendaEditando.getComprador() != comprador){
-                    comprador.agregarPrenda(prendaEditando);
+                if (respComprador) {
+                    if(esCompradorNuevo){
+                        PrendaController.compradores.add(comprador);
+                    }
+                    if(prendaEditando.getComprador() != comprador){
+                        comprador.agregarPrenda(prendaEditando);
+                    }
+                    boolean respPrenda = new PrendaRepository().modificarPrenda(prendaEditando);
+                    if(respPrenda){
+                        lblMensaje.setText("Prenda modificada");
+                        cerrarVentana();
+                    }else {
+                        lblMensaje.setText("Prenda no modificada en BD");
+                    }
+                }else{
+                    lblMensaje.setText("Comprador no registrado en la BD");
                 }
-                cerrarVentana();
                 return;
             }
 
@@ -243,12 +260,25 @@ public class CompradorController {
             }
 
             comprador.agregarPrenda(p);
+            boolean respComprador = true;
             if(esCompradorNuevo){
-                PrendaController.compradores.add(comprador);
+                respComprador = new CompradorRepository().agregarComprador(comprador);
             }
-            PrendaController.prendas.add(p);
-
-            cerrarVentana();
+            if(respComprador){
+                if(esCompradorNuevo){
+                    PrendaController.compradores.add(comprador);
+                }
+                boolean resPrenda = new PrendaRepository().agregarPrenda(p);
+                if(resPrenda){
+                    PrendaController.prendas.add(p);
+                    lblMensaje.setText("Prenda registrada");
+                    cerrarVentana();
+                }else {
+                    lblMensaje.setText("Prenda no registrada en BD");
+                }
+            }else {
+                lblMensaje.setText("Comprador no registrado en BD");
+            }
         } catch (NumberFormatException ex) {
             lblMensaje.setText("Debe ingresar un precio válido");
         } catch (Exception ex) {

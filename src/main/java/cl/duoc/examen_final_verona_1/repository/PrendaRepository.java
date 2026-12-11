@@ -15,30 +15,22 @@ public class PrendaRepository {
     }
 
     public boolean agregarPrenda(Prenda p) throws SQLException {
-
         boolean resp = false;
-
         try {
             coneLocal = new Conexion().getCone();
-
             if (p.getComprador() == null) {
                 return false;
             }
-
             String sql = "INSERT INTO prenda VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-
             ps.setString(1, p.getCodigo());
-
             if (p instanceof Polera) {
                 ps.setString(2, "Polera");
-
             }else if (p instanceof Pantalon) {
                 ps.setString(2, "Pantalon");
             }else if (p instanceof Camisa) {
                 ps.setString(2, "Camisa");
             }
-
             ps.setString(3, p.getNombre());
             ps.setDouble(4, p.getPrecio());
             ps.setString(5, p.getTalla());
@@ -51,7 +43,6 @@ public class PrendaRepository {
             if (p instanceof Polera po) {
                 ps.setString(11, po.getTipoManga());
                 ps.setString(12, po.getMaterial());
-
                 ps.setNull(13, Types.VARCHAR);
                 ps.setNull(14, Types.VARCHAR);
                 ps.setNull(15, Types.VARCHAR);
@@ -71,13 +62,10 @@ public class PrendaRepository {
                 ps.setString(15, ca.getTipoCuello() );
                 ps.setString(16, ca.getTipoBoton());
             }
-
             int i = ps.executeUpdate();
             if (i == 1) {
                 resp = true;
             }
-
-
         }catch (Exception ex){
             System.out.println(ex.getMessage());
         }finally{
@@ -88,24 +76,18 @@ public class PrendaRepository {
 
 
     public boolean modificarPrenda(Prenda p) throws SQLException {
-
         boolean resp = false;
-
         try {
             coneLocal = new Conexion().getCone();
-
-            String sql = "UPDATE prenda SET tipo=?,nombre=?,precio=?, talla=?,color=?,marca=?,fecha_ingreso=?,estado=?, rut_comprador=?,tipo_manga=?,material=?,tipo_corte=?,tipo_tela=?,tipo_cuello=?,tipo_boton=? WHERE codigo=? AND estado <> 'Vendida'";
+            String sql = "UPDATE prenda SET tipo=?,nombre=?,precio=?, talla=?,color=?,marca=?,fecha_ingreso=?,estado=?, rut_comprador=?,tipo_manga=?,material=?,tipo_corte=?,tipo_tela=?,tipo_cuello=?,tipo_boton=? WHERE codigo=?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-
             if (p instanceof Polera) {
                 ps.setString(1, "Polera");
-
             }else if (p instanceof Pantalon) {
                 ps.setString(1, "Pantalon");
             }else if (p instanceof Camisa) {
                 ps.setString(1, "Camisa");
             }
-
             ps.setString(2, p.getNombre());
             ps.setDouble(3, p.getPrecio());
             ps.setString(4, p.getTalla());
@@ -118,7 +100,6 @@ public class PrendaRepository {
             if (p instanceof Polera po) {
                 ps.setString(10, po.getTipoManga());
                 ps.setString(11, po.getMaterial());
-
                 ps.setNull(12, Types.VARCHAR);
                 ps.setNull(13, Types.VARCHAR);
                 ps.setNull(14, Types.VARCHAR);
@@ -144,35 +125,25 @@ public class PrendaRepository {
             if (i == 1) {
                 resp = true;
             }
-
-
         }catch (Exception ex){
             System.out.println(ex.getMessage());
         }finally{
             coneLocal.close();
         }
         return resp;
-
     }
 
     public boolean eliminarPrenda (String codigo) throws SQLException {
-
         boolean resp = false;
-
         try {
             coneLocal = new Conexion().getCone();
-
             String sql = "DELETE FROM prenda WHERE codigo=?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-
             ps.setString(1, codigo);
-
             int i = ps.executeUpdate();
             if (i == 1) {
                 resp = true;
             }
-
-
         }catch (Exception ex){
             System.out.println(ex.getMessage());
         }finally{
@@ -189,9 +160,7 @@ public class PrendaRepository {
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-
                 Prenda p;
-
                 String codigo = rs.getString(1);
                 String tipo = rs.getString(2);
                 String nombre = rs.getString(3);
@@ -199,12 +168,10 @@ public class PrendaRepository {
                 String talla = rs.getString(5);
                 String color = rs.getString(6);
                 String marca = rs.getString(7);
-
                 LocalDate fecha = rs.getDate(8).toLocalDate();
 
                 if (tipo.equals("Polera")) {
                     p = new Polera(codigo, nombre, precio, talla, color, marca, fecha, rs.getString(11), rs.getString(12));
-
                 }else if (tipo.equals("Pantalon")) {
                     p = new Pantalon(codigo, nombre, precio, talla, color, marca, fecha, rs.getString(13), rs.getString(14));
                 }else{
@@ -212,15 +179,15 @@ public class PrendaRepository {
                 }
 
                 CompradorRepository cr = new CompradorRepository();
-
                 Comprador c = cr.obtenerComprador(rs.getString(10));
 
                 if (c != null){
                     c.agregarPrenda(p);
                 }
-
-                p.setEstado(rs.getString(9));
-
+                String estadoBD = rs.getString(9);
+                while (!p.getEstado().equals(estadoBD)) {
+                    p.avanzarEstado();
+                }
                 prendas.add(p);
             }
         } catch (Exception ex) {
@@ -233,7 +200,6 @@ public class PrendaRepository {
 
 
     public Prenda obtenerPrenda(String codigo) throws SQLException {
-
         Prenda p = null;
         try {
             coneLocal = new Conexion().getCone();
@@ -252,7 +218,6 @@ public class PrendaRepository {
 
                 if (tipo.equals("Polera")) {
                     p = new Polera(codigo, nombre, precio, talla, color, marca, fecha, rs.getString(11), rs.getString(12));
-
                 } else if (tipo.equals("Pantalon")) {
                     p = new Pantalon(codigo, nombre, precio, talla, color, marca, fecha, rs.getString(13), rs.getString(14));
                 } else {
@@ -260,13 +225,15 @@ public class PrendaRepository {
                 }
 
                 CompradorRepository cr = new CompradorRepository();
-
                 Comprador c = cr.obtenerComprador(rs.getString(10));
 
                 if (c != null) {
                     c.agregarPrenda(p);
                 }
-                p.setEstado(rs.getString(9));
+                String estadoBD = rs.getString(9);
+                while (!p.getEstado().equals(estadoBD)) {
+                    p.avanzarEstado();
+                }
             }
         } catch (Exception ex) {
             System.err.println(ex.getMessage());
