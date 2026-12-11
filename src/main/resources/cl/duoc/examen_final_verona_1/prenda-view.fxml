@@ -25,7 +25,7 @@
         <Button fx:id="buttonModificar" layoutX="335.0" layoutY="127.0" mnemonicParsing="false" onAction="#modificarPrenda" text="Modificar" />
         <Label layoutX="24.0" layoutY="85.0" text="Buscar" />
         <Button fx:id="buttonComprar" layoutX="199.0" layoutY="127.0" mnemonicParsing="false" onAction="#comprarPrenda" text="Comprar" />
-        <TextField fx:id="textfieldBuscar" layoutX="77.0" layoutY="81.0" onAction="#BuscarPrenda" prefHeight="25.0" prefWidth="192.0" promptText="buscar por codigo o comprador" />
+        <TextField fx:id="textfieldBuscar" layoutX="77.0" layoutY="81.0" onAction="#BuscarPrenda" prefHeight="30.0" prefWidth="231.0" promptText="buscar por codigo o comprador" />
         <Button fx:id="buttonEliminar" layoutX="477.0" layoutY="127.0" mnemonicParsing="false" onAction="#eliminarPrenda" styleClass="btn-eliminar" text="Eliminar" />
         <Label fx:id="lblMensaje" layoutX="41.0" layoutY="511.0" text="-" />
     </children>

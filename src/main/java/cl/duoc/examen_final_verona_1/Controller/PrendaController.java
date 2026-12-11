@@ -60,12 +60,38 @@ public class PrendaController {
     public void initialize() {
         cargarTabla();
         configurarBusquedaTiempoReal();
+
+        actualizarEstadoBotones(null);
+        tablevRegistro.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> actualizarEstadoBotones(newValue));
     }
 
     private void cargarTabla() {
         tablecCodigo.setCellValueFactory(celda -> new SimpleStringProperty(celda.getValue().getCodigo()));
         tablecNombre.setCellValueFactory(celda -> new SimpleStringProperty(celda.getValue().getNombre()));
         tablecEstado.setCellValueFactory(celda -> new SimpleStringProperty(celda.getValue().getEstado()));
+
+        tablecEstado.setCellFactory(columna -> new TableCell<Prenda, String>(){
+            @Override
+            protected void updateItem(String estado, boolean empty){
+                super.updateItem(estado, empty);
+
+                if(empty || estado == null){
+                    setText(null);
+                    setStyle("");
+                }else {
+                    setText(estado);
+                    if("Disponible".equals(estado)){
+                        setStyle("-fx-text-fill: #1b7a3d; -fx-font-weight: bold;");
+                    } else if ("Reservada".equals(estado)) {
+                        setStyle("-fx-text-fill: #d97706; -fx-font-weight: bold;");
+                    } else if ("Vendida".equals(estado)) {
+                        setStyle("-fx-text-fill: #c62828; -fx-font-weight: bold;");
+                    }else {
+                        setStyle("");
+                    }
+                }
+            }
+        });
 
         tablecTipo.setCellValueFactory(celda -> {
             Prenda p = celda.getValue();
@@ -93,6 +119,24 @@ public class PrendaController {
         }
         prendasFiltradas = new FilteredList<>(prendas, p -> true);
         tablevRegistro.setItems(prendasFiltradas);
+        actualizarEstadoBotones(tablevRegistro.getSelectionModel().getSelectedItem());
+    }
+
+    private void actualizarEstadoBotones(Prenda seleccionada){
+        buttonAgregarPrenda.setDisable(false);
+
+        if(seleccionada == null){
+            buttonComprar.setText("Reservar");
+            buttonComprar.setDisable(true);
+            buttonModificar.setDisable(true);
+            buttonEliminar.setDisable(true);
+            return;
+        }
+        boolean esVendida = "Vendida".equals(seleccionada.getEstado());
+        buttonComprar.setText("Disponible".equals(seleccionada.getEstado()) ? "Reservar" : "Comprar");
+        buttonComprar.setDisable(esVendida);
+        buttonModificar.setDisable(esVendida);
+        buttonEliminar.setDisable(esVendida);
     }
 
     private void configurarBusquedaTiempoReal(){
@@ -180,6 +224,7 @@ public class PrendaController {
                 boolean resp = new PrendaRepository().modificarPrenda(p);
                 if(resp){
                     tablevRegistro.refresh();
+                    actualizarEstadoBotones(p);
                     lblMensaje.setText("Estado actualizado a "+p.getEstado());
                 }else{
                     lblMensaje.setText("no se puede actualizar estado en la BD (sigue en " + estadoAnterior + ")");
@@ -217,6 +262,7 @@ public class PrendaController {
                     if(resp){
                         prendas.remove(p);
                         tablevRegistro.refresh();
+                        actualizarEstadoBotones(tablevRegistro.getSelectionModel().getSelectedItem());
                         lblMensaje.setText("Prenda Eliminada");
                     }else {
                         lblMensaje.setText("No se puede eliminar la prenda de la base de datos");
