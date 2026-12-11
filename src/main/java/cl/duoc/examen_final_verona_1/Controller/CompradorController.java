@@ -120,41 +120,6 @@ public class CompradorController {
                 lblMensaje.setText("Elprecio debe ser mayor a cero");
                 return;
             }
-            Comprador comprador =  null;
-            boolean esCompradorNuevo = !checkboxEstaRegistrado.isSelected();
-
-            if(checkboxEstaRegistrado.isSelected()){
-                String rut  = comboboxRegistrado.getValue();
-                if(rut == null){
-                    lblMensaje.setText("Debe seleccionar un comprador");
-                    return;
-                }
-                for(Comprador c : PrendaController.compradores){
-                    if(c.getRut().equalsIgnoreCase(rut)){
-                        comprador = c;
-                        break;
-                    }
-                }
-                if(comprador == null){
-                    lblMensaje.setText("Comprador no encontrado");
-                    return;
-                }
-            }else {
-                if(txtRUT.getText().isBlank() || txtNombreComprador.getText().isBlank() || txtApellido.getText().isBlank()){
-                    lblMensaje.setText("Complete los datos del comprador");
-                    return;
-                }
-
-                String rut = txtRUT.getText().trim();
-
-                for(Comprador c : PrendaController.compradores){
-                    if(c.getRut().equalsIgnoreCase(rut)){
-                        lblMensaje.setText("El comprador ya esta registrado");
-                        return;
-                    }
-                }
-                comprador = new Comprador(rut, txtNombreComprador.getText(), txtApellido.getText(), checkboxEsSocio.isSelected());
-            }
 
             String codigo = txtCodigo.getText().trim();
             String nombre = txtNombrePrenda.getText().trim();
@@ -165,6 +130,10 @@ public class CompradorController {
             String tipo = comboboxPrenda.getValue();
 
             if(prendaEditando != null){
+                if(txtNombreComprador.getText().isBlank() || txtApellido.getText().isBlank()){
+                    lblMensaje.setText("Coplete nombre y apellido del comprador");
+                    return;
+                }
                 prendaEditando.setNombre(nombre);
                 prendaEditando.setPrecio(precio);
                 prendaEditando.setTalla(talla);
@@ -197,32 +166,68 @@ public class CompradorController {
                     camisa.setTipoCuello(comboboxTipoCuello.getValue());
                     camisa.setTipoBoton(comboboxTipoBoton.getValue());
                 }
-
+                Comprador compradorActual = prendaEditando.getComprador();
                 boolean respComprador = true;
-                if(esCompradorNuevo){
-                    respComprador = new CompradorRepository().agregarComprador(comprador);
-                    
+                if(compradorActual != null){
+                    compradorActual.setNombre(txtNombreComprador.getText().trim());
+                    compradorActual.setApellido(txtApellido.getText().trim());
+                    compradorActual.setEsSocio(checkboxEsSocio.isSelected());
+                    respComprador = new CompradorRepository().modificarComprador(compradorActual);
                 }
                 if (respComprador) {
-                    if(esCompradorNuevo){
-                        PrendaController.compradores.add(comprador);
-                    }
-                    if(prendaEditando.getComprador() != comprador){
-                        comprador.agregarPrenda(prendaEditando);
-                    }
                     boolean respPrenda = new PrendaRepository().modificarPrenda(prendaEditando);
                     if(respPrenda){
-                        lblMensaje.setText("Prenda modificada");
+                        lblMensaje.setText("Prenda y comprador modificados");
                         cerrarVentana();
                     }else {
                         lblMensaje.setText("Prenda no modificada en BD");
                     }
                 }else{
-                    lblMensaje.setText("Comprador no registrado en la BD");
+                    lblMensaje.setText("Comprador no modificado en la BD");
                 }
                 return;
             }
 
+            Comprador comprador = null;
+            boolean esCompradorNuevo = !checkboxEstaRegistrado.isSelected();
+
+            if(checkboxEstaRegistrado.isSelected()){
+                String rut = comboboxRegistrado.getValue();
+                if(rut == null){
+                    lblMensaje.setText("Debe seleccionar un comprador");
+                    return;
+                }
+                for (Comprador c : PrendaController.compradores){
+                    if(c.getRut().equalsIgnoreCase(rut)){
+                        comprador = c;
+                        break;
+                    }
+                }
+                if(comprador == null){
+                    lblMensaje.setText("Comprador no encontrado");
+                    return;
+                }
+            }else {
+                if(txtRUT.getText().isBlank() || txtNombreComprador.getText().isBlank() || txtApellido.getText().isBlank()){
+                    lblMensaje.setText("Complete los  datos del comprador");
+                    return;
+                }
+
+                String rut = txtRUT.getText().trim();
+
+                for(Comprador c : PrendaController.compradores){
+                    if(c.getRut().equalsIgnoreCase(rut)){
+                        lblMensaje.setText("El comprador ya esta registrado");
+                        return;
+                    }
+                }
+                comprador = new Comprador(rut, txtNombreComprador.getText(), txtApellido.getText(), checkboxEsSocio.isSelected());
+            }
+
+            if(new PrendaRepository().obtenerPrenda(codigo) != null){
+                lblMensaje.setText("El código de la prenda ya existe en la BD");
+                return;
+            }
             for(Prenda existente : PrendaController.prendas){
                 if(existente.getCodigo().equalsIgnoreCase(codigo)){
                     lblMensaje.setText("El código de la prenda ya existe");
@@ -302,10 +307,19 @@ public class CompradorController {
 
         Comprador c = p.getComprador();
         if(c != null){
-            checkboxEstaRegistrado.setSelected(true);
-            actualizarCamposComprador(true);
-            cargaCompradores();
-            comboboxRegistrado.setValue(c.getRut());
+            checkboxEstaRegistrado.setSelected(false);
+            checkboxEstaRegistrado.setDisable(true);
+            comboboxRegistrado.setDisable(true);
+
+            txtRUT.setText(c.getRut());
+            txtRUT.setDisable(true);
+            txtNombreComprador.setText(c.getNombre());
+            txtNombreComprador.setDisable(false);
+            txtApellido.setText(c.getApellido());
+            txtApellido.setDisable(false);
+            checkboxEsSocio.setSelected(c.isEsSocio());
+            checkboxEsSocio.setDisable(false);
+
         }
         if(p instanceof Polera){
             Polera polera = (Polera) p;

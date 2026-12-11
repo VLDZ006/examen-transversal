@@ -170,8 +170,13 @@ public class PrendaController {
                 lblMensaje.setText("Por favor seleccione un registro");
                 return;
             }
+            if("Vendida".equals(p.getEstado())){
+                lblMensaje.setText("Esta prenda ya se encuentra Vendida");
+                return;
+            }
             try {
                 String estadoAnterior = p.getEstado();
+                p.avanzarEstado();
                 boolean resp = new PrendaRepository().modificarPrenda(p);
                 if(resp){
                     tablevRegistro.refresh();

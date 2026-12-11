@@ -24,13 +24,13 @@
             <Font name="Arial Black" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="comboboxPrenda" layoutX="102.0" layoutY="215.0" prefWidth="150.0" />
+      <ComboBox fx:id="comboboxPrenda" layoutX="112.0" layoutY="217.0" prefWidth="150.0" />
       <Label layoutX="15.0" layoutY="219.0" text="Tipo De Prenda" />
-      <TextField fx:id="txtCodigo" layoutX="102.0" layoutY="271.0" promptText="PO-0001" />
-      <TextField fx:id="txtNombrePrenda" layoutX="102.0" layoutY="322.0" />
-      <TextField fx:id="txtPrecio" layoutX="102.0" layoutY="369.0" />
+      <TextField fx:id="txtCodigo" layoutX="112.0" layoutY="271.0" promptText="PO-0001" />
+      <TextField fx:id="txtNombrePrenda" layoutX="112.0" layoutY="322.0" />
+      <TextField fx:id="txtPrecio" layoutX="112.0" layoutY="366.0" />
       <Label layoutX="37.0" layoutY="275.0" text="Codigo" />
-      <Label layoutX="34.0" layoutY="326.0" text="Nombre" />
+      <Label layoutX="14.0" layoutY="326.0" text="modelo prenda" />
       <Label layoutX="40.0" layoutY="373.0" text="Precio" />
       <ComboBox fx:id="comboboxTalla" layoutX="440.0" layoutY="215.0" prefWidth="150.0" />
       <Label layoutX="387.0" layoutY="219.0" text="Talla" />
