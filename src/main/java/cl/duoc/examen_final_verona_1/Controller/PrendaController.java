@@ -60,12 +60,38 @@ public class PrendaController {
     public void initialize() {
         cargarTabla();
         configurarBusquedaTiempoReal();
+
+        actualizarEstadoBotones(null);
+        tablevRegistro.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> actualizarEstadoBotones(newValue));
     }
 
     private void cargarTabla() {
         tablecCodigo.setCellValueFactory(celda -> new SimpleStringProperty(celda.getValue().getCodigo()));
         tablecNombre.setCellValueFactory(celda -> new SimpleStringProperty(celda.getValue().getNombre()));
         tablecEstado.setCellValueFactory(celda -> new SimpleStringProperty(celda.getValue().getEstado()));
+
+        tablecEstado.setCellFactory(columna -> new TableCell<Prenda, String>(){
+            @Override
+            protected void updateItem(String estado, boolean empty){
+                super.updateItem(estado, empty);
+
+                if(empty || estado == null){
+                    setText(null);
+                    setStyle("");
+                }else {
+                    setText(estado);
+                    if("Disponible".equals(estado)){
+                        setStyle("-fx-text-fill: #1b7a3d; -fx-font-weight: bold;");
+                    } else if ("Reservada".equals(estado)) {
+                        setStyle("-fx-text-fill: #d97706; -fx-font-weight: bold;");
+                    } else if ("Vendida".equals(estado)) {
+                        setStyle("-fx-text-fill: #c62828; -fx-font-weight: bold;");
+                    }else {
+                        setStyle("");
+                    }
+                }
+            }
+        });
 
         tablecTipo.setCellValueFactory(celda -> {
             Prenda p = celda.getValue();
@@ -81,7 +107,8 @@ public class PrendaController {
             if (c == null) {
                 return new SimpleStringProperty("Sin Comprador");
             } else {
-                return new SimpleStringProperty(c.getNombre() + " " + c.getApellido() + " ("+c.getRut() + ")");}
+                return new SimpleStringProperty(c.getNombre() + " " + c.getApellido());
+            }
         });
         tablecPrecioFinal.setCellValueFactory(celda ->
                 new SimpleStringProperty(String.format("$%.0f",celda.getValue().calcularPrecioFinal())));
@@ -89,10 +116,31 @@ public class PrendaController {
             compradores.setAll(new CompradorRepository().obtenerCompradores());
             prendas.setAll(new PrendaRepository().obtenerPrendas());
         } catch (Exception ex) {
-            lblMensaje.setText("Error al cargar los datos: "+ex.getMessage());
+            lblMensaje.setText("Error al cargar los datos: "+ ex.getMessage());
         }
         prendasFiltradas = new FilteredList<>(prendas, p -> true);
         tablevRegistro.setItems(prendasFiltradas);
+        actualizarEstadoBotones(tablevRegistro.getSelectionModel().getSelectedItem());
+    }
+
+    private void actualizarEstadoBotones(Prenda seleccionada){
+        buttonAgregarPrenda.setDisable(false);
+
+        if(seleccionada == null){
+            buttonComprar.setText("Reservar");
+            buttonComprar.setDisable(true);
+            buttonModificar.setDisable(true);
+            buttonEliminar.setDisable(true);
+            return;
+        }
+        boolean esVendida = "Vendida".equals(seleccionada.getEstado());
+        buttonComprar.setText("Disponible".equals(seleccionada.getEstado()) ? "Reservar" : "Comprar");
+        buttonComprar.setDisable(esVendida);
+        buttonModificar.setDisable(esVendida);
+        buttonEliminar.setDisable(esVendida);
+        if (esVendida) {
+            lblMensaje.setText("Prenda " + seleccionada.getCodigo() + " vendida");
+        }
     }
 
     private void configurarBusquedaTiempoReal(){
@@ -128,12 +176,12 @@ public class PrendaController {
 
         Prenda p = tablevRegistro.getSelectionModel().getSelectedItem();
         if (p == null) {
-            lblMensaje.setText("Debe seleccionar una prenda para modificar");
+            mostrarMensaje("Atención", "Debe seleccionar una prenda para modificar",Alert.AlertType.WARNING);
             return;
         }
 
         if ("Vendida".equals(p.getEstado())) {
-            lblMensaje.setText("No se puede modificar prenda vendida");
+            mostrarMensaje("Acción no permitida", "No se puede modificar una prenda que ya está vendida", Alert.AlertType.ERROR);
             return;
         }
         abrirModalFormulario(p);
@@ -158,8 +206,7 @@ public class PrendaController {
             configurarBusquedaTiempoReal();
 
         } catch (IOException ex) {
-            lblMensaje.setText("Error al abrir el formulario: "+ ex.getMessage());
-            ex.printStackTrace();
+            lblMensaje.setText("Error al abrir el formulario: " + ex.getMessage());
         }
     }
 
@@ -180,14 +227,15 @@ public class PrendaController {
                 boolean resp = new PrendaRepository().modificarPrenda(p);
                 if(resp){
                     tablevRegistro.refresh();
-                    lblMensaje.setText("Estado actualizado a "+p.getEstado());
+                    actualizarEstadoBotones(p);
+                    mostrarMensaje("Estado actualizado","la prenda " + p.getCodigo() + " ahora está: " + p.getEstado(), Alert.AlertType.INFORMATION);
                 }else{
-                    lblMensaje.setText("no se puede actualizar estado en la BD (sigue en " + estadoAnterior + ")");
+                    mostrarMensaje("Error de Base de Datos", "no se puede actualizar estado en la BD (sigue en " + estadoAnterior + ")", Alert.AlertType.ERROR);
                     cargarTabla();
                     configurarBusquedaTiempoReal();
                 }
             } catch (Exception ex) {
-                lblMensaje.setText("Error al actualizar los estados en la BD: "+ex.getMessage());
+                lblMensaje.setText("Error al actualizar los estados en la BD: " + ex.getMessage());
             }
         }catch (Exception ex){
             lblMensaje.setText(ex.getMessage());
@@ -207,8 +255,8 @@ public class PrendaController {
             }
             Alert confirmacion =new Alert(Alert.AlertType.CONFIRMATION);
             confirmacion.setTitle("Confirmar eliminación");
-            confirmacion.setHeaderText("¿Eliminar prenda"+p.getCodigo()+"?");
-            confirmacion.setContentText("Esta accion eliminará la prenda "+p.getNombre());
+            confirmacion.setHeaderText("¿Eliminar prenda " + p.getCodigo() + "?");
+            confirmacion.setContentText("Esta acción eliminará la prenda " + p.getCodigo());
 
             Optional<ButtonType> resultado = confirmacion.showAndWait();
             if(resultado.isPresent() && resultado.get()==ButtonType.OK){
@@ -217,12 +265,13 @@ public class PrendaController {
                     if(resp){
                         prendas.remove(p);
                         tablevRegistro.refresh();
-                        lblMensaje.setText("Prenda Eliminada");
+                        actualizarEstadoBotones(tablevRegistro.getSelectionModel().getSelectedItem());
+                        mostrarMensaje("Eliminación exitosa", "La prenda " + p.getCodigo() + " fue eliminada correctamente", Alert.AlertType.INFORMATION);
                     }else {
                         lblMensaje.setText("No se puede eliminar la prenda de la base de datos");
                     }
                 } catch (Exception ex) {
-                    lblMensaje.setText("Error al eliminar en bd: "+ex.getMessage());
+                    lblMensaje.setText("Error al eliminar en BD: " + ex.getMessage());
                 }
             }
         }catch (Exception ex){
@@ -247,13 +296,11 @@ public class PrendaController {
                     break;
                 }
             }
-
             if (!encontrada) {
                 lblMensaje.setText("No se encontró la prenda");
             }else{
                 lblMensaje.setText("Prenda encontrada");
             }
-
         }catch (Exception ex){
             lblMensaje.setText(ex.getMessage());
         }
@@ -261,12 +308,12 @@ public class PrendaController {
 
 
 
-    public void mostrarMensaje(String mensaje) {
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setTitle("Mensaje");
+    public void mostrarMensaje(String titulo, String mensaje, Alert.AlertType tipo) {
+        lblMensaje.setText(mensaje);
+        Alert alerta = new Alert(tipo);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.show();
     }
 }
-
-

@@ -1,68 +1,102 @@
 .root {
+    -fx-background-color: #F0F4F8;
     -fx-font-family: "Segoe UI", Arial, sans-serif;
-    -fx-background-color: #f8f6f4;
     -fx-font-size: 13px;
 }
 
 .label {
-    -fx-text-fill: #2c2c2c;
+    -fx-text-fill: #102A43;
+    -fx-font-weight: bold;
 }
 
-.titulo {
+.label-titulo {
+    -fx-text-fill: #102A43;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1f1a17;
 }
 
+/* Botones principales: Azul Marino Oscuro con texto Blanco */
 .button {
-    -fx-background-color: #2c2420;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: #102A43;
+    -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
     -fx-background-radius: 6px;
-    -fx-padding: 7px 14px;
+    -fx-padding: 8px 16px;
     -fx-cursor: hand;
 }
 
 .button:hover {
-    -fx-background-color: #4a3d36;
+    -fx-background-color: #243B53;
 }
 
+.button:disabled {
+    -fx-background-color: #BCCCDC;
+    -fx-text-fill: #627D98;
+    -fx-opacity: 0.9;
+}
+
+/* Botón Eliminar: Rojo intenso de alto contraste */
 .btn-eliminar {
-    -fx-background-color: #a63a3a;
+    -fx-background-color: #B91C1C;
+    -fx-text-fill: #FFFFFF;
 }
 
 .btn-eliminar:hover {
-    -fx-background-color: #872b2b;
+    -fx-background-color: #DC2626;
 }
 
-.text-field, .combo-box, .date-picker {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #cfc7c0;
+/* Campos de texto y ComboBox con borde oscuro bien visible de lejos */
+.text-field, .combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #102A43;
+    -fx-border-color: #486581;
+    -fx-border-width: 1.5px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-padding: 5px 8px;
+    -fx-padding: 5px;
 }
 
-.text-field:focused, .combo-box:focused, .date-picker:focused {
-    -fx-border-color: #2c2420;
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #D97706;
+    -fx-border-width: 2px;
 }
 
+/* Tabla y encabezados */
 .table-view {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #dcd5ce;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #102A43;
+    -fx-border-width: 1.5px;
     -fx-border-radius: 6px;
 }
 
-.table-view .column-header-background {
-    -fx-background-color: #2c2420;
+.table-view .column-header {
+    -fx-background-color: #102A43;
+    -fx-padding: 6px;
 }
 
 .table-view .column-header .label {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
 }
 
+/* Filas normales y fila seleccionada (evita que se vea gris lavado) */
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+
+.table-row-cell .table-cell {
+    -fx-text-fill: #102A43;
+}
+
 .table-row-cell:selected {
-    -fx-background-color: #e6dcd3;
-    -fx-text-fill: #1f1a17;
+    -fx-background-color: #BAE6FD;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #0F172A;
+    -fx-font-weight: bold;
 }

@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+
 
 public class CompradorController {
     public CheckBox checkboxEstaRegistrado;
@@ -30,6 +32,15 @@ public class CompradorController {
     public ComboBox<String> comboboxTipoBoton;
     public ComboBox<String> comboboxRegistrado;
     public Label lblMensaje;
+    public Label LblTipoCuello;
+    public Label LblTipoBoton;
+    public Label LblTipoManga;
+    public Label LblTipoCorte;
+    public Label LblTipoMaterial;
+    public Label LblPantalon;
+    public Label LblCamisa;
+    public Label LblPolera;
+    public Label LblTipoTela;
 
     private Prenda prendaEditando;
 
@@ -49,25 +60,52 @@ public class CompradorController {
 
         checkboxEstaRegistrado.selectedProperty().addListener((observable, oldValue, isSelected) -> actualizarCamposComprador(isSelected) );
         actualizarCamposComprador(false);
+
+        comboboxRegistrado.getSelectionModel().selectedItemProperty().addListener(((observable, oldValue, rutSeleccionado) ->
+                autocompletarDatosComprador(rutSeleccionado) ));
+        txtRUT.textProperty().addListener((observable, oldValue, newValue) -> verificarCamposManuales());
+        txtNombreComprador.textProperty().addListener((observable, oldValue, newValue) -> verificarCamposManuales());
+        txtApellido.textProperty().addListener((observable, oldValue, newValue) -> verificarCamposManuales());
     }
 
     private void actualizarCamposPorTipo(String tipo){
         boolean esPolera = "Polera".equals(tipo);
-        boolean esPnatalon = "Pantalon".equals(tipo);
+        boolean esPantalon = "Pantalon".equals(tipo);
         boolean esCamisa = "Camisa".equals(tipo);
 
+        LblPolera.setDisable(!esPolera);
+        LblTipoManga.setDisable(!esPolera);
+        LblTipoMaterial.setDisable(!esPolera);
         comboboxTipoManga.setDisable(!esPolera);
         comboboxTipoMaterial.setDisable(!esPolera);
         if(!esPolera){
             comboboxTipoManga.setValue(null);
             comboboxTipoMaterial.setValue(null);
         }
-        comboboxTipoCorte.setDisable((!esPnatalon));
-        comboboxTipoTela.setDisable(!esPnatalon);
-        if(!esPnatalon){
+
+        if(esPolera){
+            txtCodigo.setPromptText("PO-0001");
+        } else if (esPantalon) {
+            txtCodigo.setPromptText("PA-0001");
+        } else if (esCamisa) {
+            txtCodigo.setPromptText("CA-0001");
+        }else{
+            txtCodigo.setPromptText("PO-0001");
+        }
+
+        LblPantalon.setDisable(!esPantalon);
+        LblTipoCorte.setDisable(!esPantalon);
+        LblTipoTela.setDisable(!esPantalon);
+        comboboxTipoCorte.setDisable((!esPantalon));
+        comboboxTipoTela.setDisable(!esPantalon);
+        if(!esPantalon){
             comboboxTipoCorte.setValue(null);
             comboboxTipoTela.setValue(null);
         }
+
+        LblCamisa.setDisable(!esCamisa);
+        LblTipoCuello.setDisable(!esCamisa);
+        LblTipoBoton.setDisable(!esCamisa);
         comboboxTipoCuello.setDisable(!esCamisa);
         comboboxTipoBoton.setDisable(!esCamisa);
         if(!esCamisa){
@@ -75,6 +113,40 @@ public class CompradorController {
             comboboxTipoBoton.setValue(null);
         }
 
+    }
+
+    private void autocompletarDatosComprador(String rutSeleccionado){
+        txtRUT.clear();
+        txtNombreComprador.clear();
+        txtApellido.clear();
+        checkboxEsSocio.setSelected(false);
+        if(rutSeleccionado == null || rutSeleccionado.isBlank()){
+            return;
+        }
+        String rutBuscado = rutSeleccionado.trim();
+        Comprador encontrado = null;
+
+        for(Comprador c : PrendaController.compradores ){
+            if(c.getRut() != null && c.getRut().trim().equalsIgnoreCase(rutBuscado)){
+                encontrado = c;
+                break;
+            }
+        }
+
+        if(encontrado == null){
+            try {
+                encontrado = new CompradorRepository().obtenerComprador(rutBuscado);
+            } catch (SQLException ex) {
+                lblMensaje.setText("Error al cargar comprador: " + ex.getMessage());
+            }
+        }
+
+        if(encontrado != null){
+            txtRUT.setText(encontrado.getRut());
+            txtNombreComprador.setText(encontrado.getNombre());
+            txtApellido.setText(encontrado.getApellido());
+            checkboxEsSocio.setSelected(encontrado.isEsSocio());
+        }
     }
 
     private void actualizarCamposComprador(boolean yaRegistrado){
@@ -91,6 +163,18 @@ public class CompradorController {
             checkboxEsSocio.setSelected(false);
         }else {
             comboboxRegistrado.setValue(null);
+            txtRUT.clear();
+            txtNombreComprador.clear();
+            txtApellido.clear();
+            checkboxEsSocio.setSelected(false);
+        }
+    }
+
+    private void verificarCamposManuales(){
+        if(!checkboxEstaRegistrado.isSelected()){
+            boolean escribiendo = !txtRUT.getText().isBlank() || !txtNombreComprador.getText().isBlank()
+                    || !txtApellido.getText().isBlank();
+            checkboxEstaRegistrado.setDisable(escribiendo);
         }
     }
 
@@ -115,12 +199,12 @@ public class CompradorController {
             if(comboboxPrenda.getValue() == null ||
             comboboxTalla.getValue() == null ||
             dateFecha.getValue() == null){
-                lblMensaje.setText("Debe seleccionar tipo, talla y fecha");
+                lblMensaje.setText("Debe seleccionar tipo de prenda, talla y fecha");
                 return;
             }
             double precio = Double.parseDouble(txtPrecio.getText());
             if(precio <=0){
-                lblMensaje.setText("Elprecio debe ser mayor a cero");
+                lblMensaje.setText("El precio debe ser mayor a cero");
                 return;
             }
 
@@ -132,9 +216,14 @@ public class CompradorController {
             java.time.LocalDate fecha = dateFecha.getValue();
             String tipo = comboboxPrenda.getValue();
 
+            if(prendaEditando == null && !validarCodigoPorTipo(tipo, codigo)){
+                lblMensaje.setText("Código invalido para " + tipo + "((Polera: PO-4 digitos), (Pantalon: PA-4 digitos) o (Camisa: CA-4digitos))");
+                return;
+            }
+
             if(prendaEditando != null){
                 if(txtNombreComprador.getText().isBlank() || txtApellido.getText().isBlank()){
-                    lblMensaje.setText("Coplete nombre y apellido del comprador");
+                    lblMensaje.setText("Complete nombre y apellido del comprador");
                     return;
                 }
                 prendaEditando.setNombre(nombre);
@@ -345,7 +434,7 @@ public class CompradorController {
 
         }
         comboboxPrenda.setDisable(true);
-        lblMensaje.setText("Modificando prenda: "+p.getCodigo());
+        lblMensaje.setText("Modificando prenda: " + p.getCodigo());
     }
 
     public void cancelar(){
@@ -357,37 +446,24 @@ public class CompradorController {
         stage.close();
     }
 
-    public void limpiar(){
-        txtRUT.clear();
-        txtNombreComprador.clear();
-        txtApellido.clear();
-
-        txtCodigo.clear();
-        txtNombrePrenda.clear();
-        txtPrecio.clear();
-
-        txtColor.clear();
-        txtMarca.clear();
-
-        dateFecha.setValue(null);
-
-        comboboxPrenda.setValue(null);
-        comboboxTalla.setValue(null);
-
-        comboboxTipoManga.setValue(null);
-        comboboxTipoMaterial.setValue(null);
-
-        comboboxTipoCorte.setValue(null);
-        comboboxTipoTela.setValue(null);
-
-        comboboxTipoCuello.setValue(null);
-        comboboxTipoBoton.setValue(null);
-
-        checkboxEstaRegistrado.setSelected(false);
-
-        lblMensaje.setText("-");
-
-        checkboxEsSocio.setSelected(false);
-        cargaCompradores();
+    private boolean validarCodigoPorTipo(String tipo, String codigo){
+        String codigoEsperado;
+        if("Polera".equals(tipo)){
+            codigoEsperado = "PO-";
+        } else if ("Pantalon".equals(tipo)) {
+            codigoEsperado = "PA-";
+        } else{
+            codigoEsperado = "CA-";
+        }
+        if(codigo.length() != 7 || !codigo.startsWith(codigoEsperado)){
+            return false;
+        }
+        String numeros = codigo.substring(3);
+        for (int i =0; i < numeros.length(); i++){
+            if(!Character.isDigit(numeros.charAt(1))){
+                return false;
+            }
+        }
+        return true;
     }
 }
