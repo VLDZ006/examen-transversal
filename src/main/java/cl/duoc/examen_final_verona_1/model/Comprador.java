@@ -99,14 +99,6 @@ public class Comprador {
         }
     }
 
-    public double calcularTotalPrendas(){
-        double total = 0;
-        for (Prenda prenda : prendas){
-            total += prenda.calcularPrecioFinal();
-        }
-        return total;
-    }
-
     @Override
     public String toString() {
         return "Comprador{" +

@@ -208,13 +208,27 @@ public class CompradorController {
                 return;
             }
 
-            String codigo = txtCodigo.getText().trim();
+            String codigo = txtCodigo.getText().trim().toUpperCase();
             String nombre = txtNombrePrenda.getText().trim();
             String talla = comboboxTalla.getValue();
-            String color = txtColor.getText();
-            String marca = txtMarca.getText();
+            String color = txtColor.getText().trim();
+            String marca = txtMarca.getText().trim();
             java.time.LocalDate fecha = dateFecha.getValue();
             String tipo = comboboxPrenda.getValue();
+
+            for(int i = 0; i < color.length(); i++){
+                if(Character.isDigit(color.charAt(i))){
+                    lblMensaje.setText("El color no puede contener números");
+                    return;
+                }
+            }
+
+            for(int i = 0; i < color.length(); i++){
+                if(Character.isDigit(marca.charAt(i))){
+                    lblMensaje.setText("La marca no puede contener números");
+                    return;
+                }
+            }
 
             if(prendaEditando == null && !validarCodigoPorTipo(tipo, codigo)){
                 lblMensaje.setText("Código invalido para " + tipo + "((Polera: PO-4 digitos), (Pantalon: PA-4 digitos) o (Camisa: CA-4digitos))");
@@ -313,7 +327,7 @@ public class CompradorController {
                         return;
                     }
                 }
-                comprador = new Comprador(rut, txtNombreComprador.getText(), txtApellido.getText(), checkboxEsSocio.isSelected());
+                comprador = new Comprador(rut, txtNombreComprador.getText().trim(), txtApellido.getText().trim(), checkboxEsSocio.isSelected());
             }
 
             if(new PrendaRepository().obtenerPrenda(codigo) != null){
@@ -460,7 +474,7 @@ public class CompradorController {
         }
         String numeros = codigo.substring(3);
         for (int i =0; i < numeros.length(); i++){
-            if(!Character.isDigit(numeros.charAt(1))){
+            if(!Character.isDigit(numeros.charAt(i))){
                 return false;
             }
         }
