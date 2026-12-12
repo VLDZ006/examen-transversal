@@ -16,7 +16,7 @@
             <columns>
                 <TableColumn fx:id="tablecCodigo" prefWidth="75.0" text="Codigo" />
                 <TableColumn fx:id="tablecTipo" prefWidth="85.0" text="Tipo" />
-                <TableColumn fx:id="tablecNombre" prefWidth="98.0" text="Nombre" />
+                <TableColumn fx:id="tablecNombre" prefWidth="98.0" text="Modelo prenda" />
                 <TableColumn fx:id="tablecComprador" prefWidth="104.0" text="Comprador" />
                 <TableColumn fx:id="tablecEstado" prefWidth="96.0" text="Estado" />
                 <TableColumn fx:id="tablecPrecioFinal" prefWidth="111.0" text="Precio Final" />
@@ -28,7 +28,7 @@
         <Button fx:id="buttonComprar" layoutX="199.0" layoutY="127.0" mnemonicParsing="false" onAction="#comprarPrenda" text="Comprar" />
         <TextField fx:id="textfieldBuscar" layoutX="77.0" layoutY="81.0" onAction="#BuscarPrenda" prefHeight="30.0" prefWidth="231.0" promptText="buscar por codigo o comprador" />
         <Button fx:id="buttonEliminar" layoutX="477.0" layoutY="127.0" mnemonicParsing="false" onAction="#eliminarPrenda" styleClass="btn-eliminar" text="Eliminar" />
-        <Label fx:id="lblMensaje" layoutX="41.0" layoutY="511.0" text="-" />
+        <Label fx:id="lblMensaje" layoutX="39.0" layoutY="481.0" text="-" textFill="RED" />
       <ImageView fitHeight="99.0" fitWidth="119.0" layoutX="516.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@img/logo2.png" />

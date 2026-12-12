@@ -137,6 +137,9 @@ public class PrendaController {
         buttonComprar.setDisable(esVendida);
         buttonModificar.setDisable(esVendida);
         buttonEliminar.setDisable(esVendida);
+        if (esVendida) {
+            lblMensaje.setText("Prenda " + seleccionada.getCodigo() + " vendida");
+        }
     }
 
     private void configurarBusquedaTiempoReal(){
@@ -172,12 +175,12 @@ public class PrendaController {
 
         Prenda p = tablevRegistro.getSelectionModel().getSelectedItem();
         if (p == null) {
-            lblMensaje.setText("Debe seleccionar una prenda para modificar");
+            mostrarMensaje("Atención", "Debe seleccionar una prenda para modificar",Alert.AlertType.WARNING);
             return;
         }
 
         if ("Vendida".equals(p.getEstado())) {
-            lblMensaje.setText("No se puede modificar prenda vendida");
+            mostrarMensaje("Acción no permitida", "No se puede modificar una prenda que ya está vendida", Alert.AlertType.ERROR);
             return;
         }
         abrirModalFormulario(p);
@@ -202,8 +205,7 @@ public class PrendaController {
             configurarBusquedaTiempoReal();
 
         } catch (IOException ex) {
-            lblMensaje.setText("Error al abrir el formulario: "+ ex.getMessage());
-            ex.printStackTrace();
+            lblMensaje.setText("Error al abrir el formulario: " + ex.getMessage());
         }
     }
 
@@ -225,14 +227,14 @@ public class PrendaController {
                 if(resp){
                     tablevRegistro.refresh();
                     actualizarEstadoBotones(p);
-                    lblMensaje.setText("Estado actualizado a "+ p.getEstado());
+                    mostrarMensaje("Estado actualizado","la prenda " + p.getCodigo() + " ahora está: " + p.getEstado(), Alert.AlertType.INFORMATION);
                 }else{
-                    lblMensaje.setText("no se puede actualizar estado en la BD (sigue en " + estadoAnterior + ")");
+                    mostrarMensaje("Error de Base de Datos", "no se puede actualizar estado en la BD (sigue en " + estadoAnterior + ")", Alert.AlertType.ERROR);
                     cargarTabla();
                     configurarBusquedaTiempoReal();
                 }
             } catch (Exception ex) {
-                lblMensaje.setText("Error al actualizar los estados en la BD: "+ex.getMessage());
+                lblMensaje.setText("Error al actualizar los estados en la BD: " + ex.getMessage());
             }
         }catch (Exception ex){
             lblMensaje.setText(ex.getMessage());
@@ -252,8 +254,8 @@ public class PrendaController {
             }
             Alert confirmacion =new Alert(Alert.AlertType.CONFIRMATION);
             confirmacion.setTitle("Confirmar eliminación");
-            confirmacion.setHeaderText("¿Eliminar prenda" + p.getCodigo()+"?");
-            confirmacion.setContentText("Esta accion eliminará la prenda " + p.getNombre());
+            confirmacion.setHeaderText("¿Eliminar prenda " + p.getCodigo() + "?");
+            confirmacion.setContentText("Esta acción eliminará la prenda " + p.getCodigo());
 
             Optional<ButtonType> resultado = confirmacion.showAndWait();
             if(resultado.isPresent() && resultado.get()==ButtonType.OK){
@@ -263,12 +265,12 @@ public class PrendaController {
                         prendas.remove(p);
                         tablevRegistro.refresh();
                         actualizarEstadoBotones(tablevRegistro.getSelectionModel().getSelectedItem());
-                        lblMensaje.setText("Prenda Eliminada");
+                        mostrarMensaje("Eliminación exitosa", "La prenda " + p.getCodigo() + " fue eliminada correctamente", Alert.AlertType.INFORMATION);
                     }else {
                         lblMensaje.setText("No se puede eliminar la prenda de la base de datos");
                     }
                 } catch (Exception ex) {
-                    lblMensaje.setText("Error al eliminar en bd: " + ex.getMessage());
+                    lblMensaje.setText("Error al eliminar en BD: " + ex.getMessage());
                 }
             }
         }catch (Exception ex){
@@ -307,9 +309,11 @@ public class PrendaController {
 
 
 
-    public void mostrarMensaje(String mensaje) {
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setTitle("Mensaje");
+    public void mostrarMensaje(String titulo, String mensaje, Alert.AlertType tipo) {
+        lblMensaje.setText(mensaje);
+        Alert alerta = new Alert(tipo);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.show();
     }
