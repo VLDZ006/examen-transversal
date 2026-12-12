@@ -179,13 +179,10 @@ public class CompradorController {
     }
 
     public void cargaCompradores(){
-   comboboxRegistrado.getItems().clear();
-
-   for (Comprador c : PrendaController.compradores){
-       if(c.isEsSocio()) {
-           comboboxRegistrado.getItems().add(c.getRut());
+       comboboxRegistrado.getItems().clear();
+       for (Comprador c : PrendaController.compradores){
+            comboboxRegistrado.getItems().add(c.getRut());
        }
-   }
     }
 
     @FXML
@@ -223,7 +220,7 @@ public class CompradorController {
                 }
             }
 
-            for(int i = 0; i < color.length(); i++){
+            for(int i = 0; i < marca.length(); i++){
                 if(Character.isDigit(marca.charAt(i))){
                     lblMensaje.setText("La marca no puede contener números");
                     return;
@@ -247,24 +244,21 @@ public class CompradorController {
                 prendaEditando.setMarca(marca);
                 prendaEditando.setFechaIngreso(fecha);
 
-                if(prendaEditando instanceof Polera ){
-                    Polera polera = (Polera) prendaEditando;
+                if(prendaEditando instanceof Polera polera){
                     if(comboboxTipoManga.getValue() == null || comboboxTipoMaterial.getValue() == null){
                         lblMensaje.setText("Seleccione el tipo de manga y material");
                         return;
                     }
                     polera.setTipoManga(comboboxTipoManga.getValue());
                     polera.setMaterial(comboboxTipoMaterial.getValue());
-                } else if (prendaEditando instanceof  Pantalon) {
-                    Pantalon pantalon = (Pantalon) prendaEditando;
+                } else if (prendaEditando instanceof  Pantalon pantalon) {
                     if (comboboxTipoCorte.getValue() == null || comboboxTipoTela.getValue() == null){
                         lblMensaje.setText("Seleccione el tipo de corte y tela");
                         return;
                     }
                     pantalon.setTipoCorte(comboboxTipoCorte.getValue());
                     pantalon.setTipoTela(comboboxTipoTela.getValue());
-                } else if (prendaEditando instanceof Camisa) {
-                    Camisa camisa = (Camisa) prendaEditando;
+                } else if (prendaEditando instanceof Camisa camisa) {
                     if(comboboxTipoCuello.getValue() == null || comboboxTipoBoton.getValue() == null){
                         lblMensaje.setText("Seleccione el tipo de cuello y botón");
                         return;
@@ -427,20 +421,17 @@ public class CompradorController {
             checkboxEsSocio.setDisable(false);
 
         }
-        if(p instanceof Polera){
-            Polera polera = (Polera) p;
+        if(p instanceof Polera polera){
             comboboxPrenda.setValue("Polera");
             actualizarCamposPorTipo("Polera");
             comboboxTipoManga.setValue(polera.getTipoManga());
             comboboxTipoMaterial.setValue(polera.getMaterial());
-        } else if (p instanceof  Pantalon) {
-            Pantalon pantalon = (Pantalon) p;
+        } else if (p instanceof  Pantalon pantalon) {
             comboboxPrenda.setValue("Pantalon");
             actualizarCamposPorTipo("Pantalon");
             comboboxTipoCorte.setValue(pantalon.getTipoCorte());
             comboboxTipoTela.setValue(pantalon.getTipoTela());
-        } else if (p instanceof  Camisa) {
-            Camisa camisa = (Camisa) p;
+        } else if (p instanceof  Camisa camisa) {
             comboboxPrenda.setValue("Camisa");
             actualizarCamposPorTipo("Camisa");
             comboboxTipoCuello.setValue(camisa.getTipoCuello());
