@@ -27,3 +27,20 @@ create table prenda(
                        tipo_boton varchar(20),
                        FOREIGN KEY (rut_comprador) REFERENCES comprador(rut)
 );
+
+INSERT INTO comprador (rut, nombre, apellido, es_socio)
+VALUES ('12345678-9', 'Camila', 'Rodriguez', true);
+
+INSERT INTO prenda (
+    codigo, tipo, nombre, precio, talla, color, marca,
+    fecha_ingreso, estado, rut_comprador,
+    tipo_manga, material, tipo_corte, tipo_tela,
+    tipo_cuello, tipo_boton
+)
+VALUES (
+           'P001', 'Polera', 'Polera básica', 12990,
+           'M', 'Negro', 'Zara', '2026-12-10',
+           'Disponible', '12345678-9',
+           'Corta', 'Algodon', 'Recto', 'Algodon',
+           'Redondo', 'Plastico'
+       );

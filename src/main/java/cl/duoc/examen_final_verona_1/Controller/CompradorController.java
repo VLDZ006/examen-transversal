@@ -95,10 +95,13 @@ public class CompradorController {
     }
 
     public void cargaCompradores(){
-        comboboxRegistrado.getItems().clear();
-        for (Comprador c : PrendaController.compradores) {
-            comboboxRegistrado.getItems().add(c.getRut());
-        }
+   comboboxRegistrado.getItems().clear();
+
+   for (Comprador c : PrendaController.compradores){
+       if(c.isEsSocio()) {
+           comboboxRegistrado.getItems().add(c.getRut());
+       }
+   }
     }
 
     @FXML
