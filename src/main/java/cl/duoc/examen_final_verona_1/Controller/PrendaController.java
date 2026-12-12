@@ -296,13 +296,11 @@ public class PrendaController {
                     break;
                 }
             }
-
             if (!encontrada) {
                 lblMensaje.setText("No se encontró la prenda");
             }else{
                 lblMensaje.setText("Prenda encontrada");
             }
-
         }catch (Exception ex){
             lblMensaje.setText(ex.getMessage());
         }
@@ -319,5 +317,3 @@ public class PrendaController {
         alerta.show();
     }
 }
-
-

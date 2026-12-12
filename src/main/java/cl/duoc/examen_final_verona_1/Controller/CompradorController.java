@@ -83,6 +83,16 @@ public class CompradorController {
             comboboxTipoMaterial.setValue(null);
         }
 
+        if(esPolera){
+            txtCodigo.setPromptText("PO-0001");
+        } else if (esPantalon) {
+            txtCodigo.setPromptText("PA-0001");
+        } else if (esCamisa) {
+            txtCodigo.setPromptText("CA-0001");
+        }else{
+            txtCodigo.setPromptText("PO-0001");
+        }
+
         LblPantalon.setDisable(!esPantalon);
         LblTipoCorte.setDisable(!esPantalon);
         LblTipoTela.setDisable(!esPantalon);
@@ -202,6 +212,11 @@ public class CompradorController {
             String marca = txtMarca.getText();
             java.time.LocalDate fecha = dateFecha.getValue();
             String tipo = comboboxPrenda.getValue();
+
+            if(prendaEditando == null && !validarCodigoPorTipo(tipo, codigo)){
+                lblMensaje.setText("Código invalido para " + tipo + "((Polera: PO-4 digitos), (Pantalon: PA-4 digitos) o (Camisa: CA-4digitos))");
+                return;
+            }
 
             if(prendaEditando != null){
                 if(txtNombreComprador.getText().isBlank() || txtApellido.getText().isBlank()){
@@ -460,5 +475,26 @@ public class CompradorController {
 
         checkboxEsSocio.setSelected(false);
         cargaCompradores();
+    }
+
+    private boolean validarCodigoPorTipo(String tipo, String codigo){
+        String codigoEsperado;
+        if("Polera".equals(tipo)){
+            codigoEsperado = "PO-";
+        } else if ("Pantalon".equals(tipo)) {
+            codigoEsperado = "PA-";
+        } else{
+            codigoEsperado = "CA-";
+        }
+        if(codigo.length() != 7 || !codigo.startsWith(codigoEsperado)){
+            return false;
+        }
+        String numeros = codigo.substring(3);
+        for (int i =0; i < numeros.length(); i++){
+            if(!Character.isDigit(numeros.charAt(1))){
+                return false;
+            }
+        }
+        return true;
     }
 }
