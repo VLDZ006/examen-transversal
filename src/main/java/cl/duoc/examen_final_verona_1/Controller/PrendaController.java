@@ -107,7 +107,8 @@ public class PrendaController {
             if (c == null) {
                 return new SimpleStringProperty("Sin Comprador");
             } else {
-                return new SimpleStringProperty(c.getNombre() + " " + c.getApellido() + " ("+c.getRut() + ")");}
+                return new SimpleStringProperty(c.getNombre() + " " + c.getApellido());
+            }
         });
         tablecPrecioFinal.setCellValueFactory(celda ->
                 new SimpleStringProperty(String.format("$%.0f",celda.getValue().calcularPrecioFinal())));
