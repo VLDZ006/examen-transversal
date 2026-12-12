@@ -443,40 +443,6 @@ public class CompradorController {
         stage.close();
     }
 
-    public void limpiar(){
-        txtRUT.clear();
-        txtNombreComprador.clear();
-        txtApellido.clear();
-
-        txtCodigo.clear();
-        txtNombrePrenda.clear();
-        txtPrecio.clear();
-
-        txtColor.clear();
-        txtMarca.clear();
-
-        dateFecha.setValue(null);
-
-        comboboxPrenda.setValue(null);
-        comboboxTalla.setValue(null);
-
-        comboboxTipoManga.setValue(null);
-        comboboxTipoMaterial.setValue(null);
-
-        comboboxTipoCorte.setValue(null);
-        comboboxTipoTela.setValue(null);
-
-        comboboxTipoCuello.setValue(null);
-        comboboxTipoBoton.setValue(null);
-
-        checkboxEstaRegistrado.setSelected(false);
-
-        lblMensaje.setText("-");
-
-        checkboxEsSocio.setSelected(false);
-        cargaCompradores();
-    }
-
     private boolean validarCodigoPorTipo(String tipo, String codigo){
         String codigoEsperado;
         if("Polera".equals(tipo)){
