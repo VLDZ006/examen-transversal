@@ -15,7 +15,6 @@
     -fx-font-weight: bold;
 }
 
-/* Botones principales: Azul Marino Oscuro con texto Blanco */
 .button {
     -fx-background-color: #102A43;
     -fx-text-fill: #FFFFFF;
@@ -35,7 +34,6 @@
     -fx-opacity: 0.9;
 }
 
-/* Botón Eliminar: Rojo intenso de alto contraste */
 .btn-eliminar {
     -fx-background-color: #B91C1C;
     -fx-text-fill: #FFFFFF;
@@ -45,7 +43,6 @@
     -fx-background-color: #DC2626;
 }
 
-/* Campos de texto y ComboBox con borde oscuro bien visible de lejos */
 .text-field, .combo-box {
     -fx-background-color: #FFFFFF;
     -fx-text-fill: #102A43;
@@ -61,7 +58,6 @@
     -fx-border-width: 2px;
 }
 
-/* Tabla y encabezados */
 .table-view {
     -fx-background-color: #FFFFFF;
     -fx-border-color: #102A43;
@@ -79,7 +75,6 @@
     -fx-font-weight: bold;
 }
 
-/* Filas normales y fila seleccionada (evita que se vea gris lavado) */
 .table-row-cell {
     -fx-background-color: #FFFFFF;
 }
